@@ -185,18 +185,18 @@ export function FileUploader() {
               />
               
               <div className="space-y-6">
-                <div className="mx-auto w-20 h-20 bg-[var(--color-text-and-outline)] flex items-center justify-center">
-                  <span className="text-3xl text-white">📄</span>
+                <div className="mx-auto w-20 h-20 bg-[var(--color-accent-primary)] flex items-center justify-center">
+                  <span className="text-3xl text-[var(--color-background-main)]">📄</span>
                 </div>
                 
                 <div>
-                  <h3 className="font-[var(--font-heading)] text-2xl text-[var(--color-text-and-outline)] font-extrabold mb-4">
+                  <h3 className="font-[var(--font-heading)] text-2xl text-[var(--color-text-primary)] font-extrabold mb-4">
                     Upload Your Textbook
                   </h3>
-                  <p className="font-medium text-[var(--color-text-and-outline)] tracking-wide mb-2">
+                  <p className="font-medium text-[var(--color-text-primary)] tracking-wide mb-2">
                     Drag and Drop Your PDF Here
                   </p>
-                  <p className="text-sm text-[var(--color-text-and-outline)] font-normal">
+                  <p className="text-sm text-[var(--color-text-secondary)] font-medium">
                     OR CLICK TO BROWSE • MAX 700MB
                   </p>
                 </div>
@@ -215,38 +215,38 @@ export function FileUploader() {
               <div className="space-y-6">
                 {/* File Info */}
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-[var(--color-text-and-outline)] flex items-center justify-center">
-                    <span className="text-2xl text-white">📄</span>
+                  <div className="w-16 h-16 bg-[var(--color-accent-primary)] flex items-center justify-center">
+                    <span className="text-2xl text-[var(--color-background-main)]">📄</span>
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-[var(--font-heading)] font-bold text-[var(--color-text-and-outline)] tracking-wide text-lg">
+                    <h3 className="font-[var(--font-heading)] font-bold text-[var(--color-text-primary)] tracking-wide text-lg">
                       {state.file.name}
                     </h3>
-                    <p className="text-[var(--color-text-and-outline)] font-normal">
+                    <p className="text-[var(--color-text-secondary)] font-medium">
                       {formatFileSize(state.file.size)}
                     </p>
                   </div>
                   <button
                     onClick={handleReset}
                     disabled={state.isUploading}
-                    className="w-10 h-10 bg-[var(--color-text-and-outline)] text-white font-bold text-xl hover:bg-[var(--color-accent-primary)] transition-colors duration-150 disabled:opacity-50"
+                    className="w-10 h-10 bg-[var(--color-text-secondary)] text-[var(--color-background-main)] font-bold text-xl hover:bg-[var(--color-accent-primary)] transition-colors duration-150 disabled:opacity-50"
                   >
                     ✕
                   </button>
                 </div>
 
-                {/* Progress Bar - Modern Style */}
+                {/* Progress Bar - Dark Theme Style */}
                 {state.isUploading && (
                   <div className="space-y-4">
                     <div className="flex justify-between">
-                      <span className="font-medium text-[var(--color-text-and-outline)] tracking-wide">
+                      <span className="font-medium text-[var(--color-text-primary)] tracking-wide">
                         Uploading...
                       </span>
-                      <span className="font-bold text-[var(--color-text-and-outline)]">
+                      <span className="font-bold text-[var(--color-text-primary)]">
                         {state.uploadProgress}%
                       </span>
                     </div>
-                    <div className="w-full h-6 bg-gray-200 border-[3px] border-[var(--color-text-and-outline)]">
+                    <div className="w-full h-6 bg-[var(--color-background-main)] border-[2px] border-[var(--color-text-secondary)]">
                       <div 
                         className="h-full bg-[var(--color-accent-primary)] transition-all duration-150 ease-out"
                         style={{ width: `${state.uploadProgress}%` }}
@@ -257,31 +257,31 @@ export function FileUploader() {
 
                 {/* Error Message */}
                 {state.error && (
-                  <BrutalCard className="p-4 bg-[var(--color-accent-secondary)]">
+                  <div className="p-4 bg-[var(--color-background-main)] border-[2px] border-[var(--color-accent-primary)]">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">⚠️</span>
-                      <span className="font-medium text-[var(--color-text-and-outline)] tracking-wide">
+                      <span className="font-medium text-[var(--color-text-primary)] tracking-wide">
                         {state.error}
                       </span>
                     </div>
-                  </BrutalCard>
+                  </div>
                 )}
 
                 {/* Success Message */}
                 {state.jobId && (
-                  <BrutalCard className="p-4 bg-[var(--color-accent-primary)]">
+                  <div className="p-4 bg-[var(--color-accent-primary)] border-[2px] border-[var(--color-text-secondary)]">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">✅</span>
                       <div>
-                        <span className="font-medium text-white tracking-wide block">
+                        <span className="font-medium text-[var(--color-background-main)] tracking-wide block">
                           Upload Successful!
                         </span>
-                        <span className="text-white font-mono text-sm">
+                        <span className="text-[var(--color-background-main)] font-mono text-sm">
                           Job ID: {state.jobId}
                         </span>
                       </div>
                     </div>
-                  </BrutalCard>
+                  </div>
                 )}
 
                 {/* Action Button */}

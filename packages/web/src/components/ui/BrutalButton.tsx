@@ -39,33 +39,31 @@ export function BrutalButton({
     "font-[var(--font-sans)]",
     "font-medium",
     "tracking-wide",
-    "border-[3px]",
-    "border-[var(--color-text-and-outline)]",
+    "border-[2px]",
+    "border-[var(--color-text-secondary)]",
     "transition-all",
     "duration-150",
     "ease-out",
-    "shadow-[4px_4px_0px_var(--color-text-and-outline)]",
-    "hover:shadow-[0px_0px_0px_var(--color-text-and-outline)]",
-    "hover:translate-x-1",
-    "hover:translate-y-1",
-    "active:shadow-[0px_0px_0px_var(--color-text-and-outline)]",
-    "active:translate-x-1",
-    "active:translate-y-1",
+    "hover:brightness-110",
+    "hover:border-[var(--color-text-primary)]",
+    "active:brightness-90",
+    "focus:outline-none",
+    "focus:ring-2",
+    "focus:ring-[var(--color-accent-primary)]",
     "disabled:opacity-50",
     "disabled:cursor-not-allowed",
-    "disabled:hover:shadow-[4px_4px_0px_var(--color-text-and-outline)]",
-    "disabled:hover:translate-x-0",
-    "disabled:hover:translate-y-0"
+    "disabled:hover:brightness-100",
+    "disabled:hover:border-[var(--color-text-secondary)]"
   ];
 
   const variantClasses = {
     primary: [
       "bg-[var(--color-accent-primary)]",
-      "text-white"
+      "text-[var(--color-background-main)]"
     ],
     secondary: [
-      "bg-white",
-      "text-[var(--color-text-and-outline)]"
+      "bg-[var(--color-background-container)]",
+      "text-[var(--color-text-primary)]"
     ]
   };
 

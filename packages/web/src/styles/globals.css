@@ -2,11 +2,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Modern Graphic Color Palette */
-  --color-background-main: #EFE7D4;
-  --color-text-and-outline: #1A0088;
+  /* Vibrant Dark Color Palette */
+  --color-background-main: #1A0088;
+  --color-background-container: #2E1A99;
+  --color-text-primary: #E8F8D2;
+  --color-text-secondary: #B6CF4F;
   --color-accent-primary: #FF5E32;
-  --color-accent-secondary: #B6CF4F;
   
   /* Export Colors (for future PDF/Slides) */
   --color-export-background: #FFFFFF;
@@ -18,10 +19,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* Custom spacing for thick borders and shadows */
-  --border-thick: 3px;
-  --shadow-brutal: 4px 4px 0px var(--color-text-and-outline);
-  --shadow-brutal-hover: 0px 0px 0px var(--color-text-and-outline);
+  /* Custom spacing for outlines (no shadows in dark theme) */
+  --border-thick: 2px;
+  --outline-vibrant: 2px solid var(--color-text-secondary);
 }
 
 /* Base styles */
@@ -32,7 +32,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle grain texture overlay */
+/* Dark theme grain texture overlay */
 body::before {
   content: '';
   position: fixed;
@@ -41,27 +41,27 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: 
-    radial-gradient(circle at 20% 30%, var(--color-accent-primary) 0%, transparent 25%),
-    radial-gradient(circle at 80% 20%, var(--color-accent-secondary) 0%, transparent 30%),
-    radial-gradient(circle at 60% 80%, var(--color-text-and-outline) 0%, transparent 20%);
-  background-size: 600px 600px, 500px 500px, 400px 400px;
-  background-position: 0 0, 200px 100px, 400px 300px;
-  opacity: 0.08;
+    radial-gradient(circle at 25% 25%, var(--color-accent-primary) 0%, transparent 30%),
+    radial-gradient(circle at 75% 60%, var(--color-text-secondary) 0%, transparent 35%),
+    radial-gradient(circle at 40% 80%, var(--color-accent-primary) 0%, transparent 25%);
+  background-size: 800px 800px, 600px 600px, 500px 500px;
+  background-position: 0 0, 300px 200px, 600px 400px;
+  opacity: 0.12;
   pointer-events: none;
   z-index: -2;
 }
 
-/* Clean geometric background shapes */
+/* Layered geometric background shapes for dark theme */
 body::after {
   content: '';
   position: fixed;
-  top: 15%;
-  right: -5%;
-  width: 300px;
-  height: 300px;
-  background: var(--color-accent-primary);
+  top: 20%;
+  right: -8%;
+  width: 400px;
+  height: 400px;
+  background: var(--color-text-secondary);
   border-radius: 50%;
-  opacity: 0.15;
+  opacity: 0.1;
   pointer-events: none;
   z-index: -1;
 }

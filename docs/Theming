@@ -1,66 +1,56 @@
 
+## Theme Rules for TextRay (Vibrant Dark Edition)
 
-## Theme Rules for TextRay (Modern Graphic Edition)
-
-This document establishes the foundational theme elements—colors, typography, and shapes—to be used in the construction of all UI components, inspired by the provided "Vanilla Cream" palette.
+This document establishes the foundational theme elements—colors, typography, and shapes—that define the TextRay dark aesthetic.
 
 ### 1. Color Palette
 
-This palette is the new foundation for the application's visual identity. It balances a warm, neutral background with a set of vibrant, high-contrast primary colors.
+This palette is structured for a "dark mode first" environment.
 
 #### Primary UI Palette (For Website)
-*   **`background-main`**: `#EFE7D4` (Vanilla Cream)
-    *   **Role:** The primary background color for the entire application. It's a warm, inviting neutral that replaces pure white.
-*   **`text-and-outline`**: `#1A0088` (Royal Blue)
-    *   **Role:** The primary color for all text, headings, and the heavy outlines on components. Its deep saturation provides excellent, WCAG-compliant contrast against the `Vanilla Cream` background.
+*   **`background-main`**: `#1A0088` (Royal Blue)
+    *   **Role:** The primary, foundational background color for the entire application.
+*   **`background-container`**: `#2E1A99` (Deep Indigo)
+    *   **Role:** A slightly lighter shade of Royal Blue used for card backgrounds to create a subtle layering effect.
+*   **`text-primary`**: `#E8F8D2` (Pale Lime)
+    *   **Role:** A very light, desaturated tint of `Lime Zest` used for all primary text and headings. This provides excellent readability against the dark backgrounds while feeling thematically consistent.
+*   **`text-secondary`**: `#B6CF4F` (Lime Zest)
+    *   **Role:** The pure, vibrant lime color is used for secondary text, labels, and decorative outlines on containers.
 *   **`accent-primary`**: `#FF5E32` (Tangerine Blaze)
-    *   **Role:** The main accent color for primary actions, such as the "Process Text" button, progress bar fills, and key highlights. It's energetic and draws the eye.
-*   **`accent-secondary`**: `#B6CF4F` (Lime Zest)
-    *   **Role:** A secondary accent for hover states, focus indicators, or less critical UI elements. It provides a beautiful, fresh contrast to the other colors.
+    *   **Role:** The primary action color. Used for buttons, progress bars, and critical focus indicators.
 
 #### Export Palette (For PDF/Slides ONLY)
 *   **`export-background`**: `#FFFFFF` (Pure White)
-*   **`export-text`**: `#111111` (A standard near-black for maximum professional readability)
-*   **`export-accent`**: `#1A0088` (The Royal Blue from the website, used for subtle branding)
+*   **`export-text`**: `#111111` (A standard near-black)
+*   **`export-accent`**: `#1A0088` (Royal Blue, providing a professional link to the website's theme)
 
 ### 2. Typography
 
-The typography will be clean, bold, and modern, taking cues from contemporary graphic design.
+The typography remains clean and modern, chosen for excellent legibility in a dark mode setting.
 
 #### Typefaces
-*   **Heading Typeface:** **Poppins**
-    *   **Source:** Google Fonts
-    *   **Why:** A beautiful, geometric sans-serif that is clean and modern. Its bold and extra-bold weights are powerful and perfect for headings, and its rounded letterforms feel friendly and engaging.
-*   **Body Typeface:** **Inter**
-    *   **Source:** Google Fonts
-    *   **Why:** Remains the top choice for highly readable UI body text. It pairs exceptionally well with a more expressive heading font like Poppins.
+*   **Heading Typeface:** **Poppins** (Bold, Extra-Bold)
+*   **Body Typeface:** **Inter** (Regular, Medium)
 
 #### Typographic Scale (Website)
-*   **H1 (Page Title):** `Poppins`, Extra-Bold (800), `56px`
-*   **H2 (Section Header):** `Poppins`, Bold (700), `36px`
-*   **Body Text:** `Inter`, Regular (400), `17px`
-*   **Labels / UI Text:** `Inter`, Medium (500), `16px`
+*   **H1 (Page Title):** `Poppins`, Extra-Bold (800), `56px`, Color: `text-primary`
+*   **H2 (Section Header):** `Poppins`, Bold (700), `36px`, Color: `text-primary`
+*   **Body Text:** `Inter`, Regular (400), `17px`, Color: `text-primary`
+*   **Labels / UI Text:** `Inter`, Medium (500), `16px`, Color: `text-secondary`
 
 ### 3. Shapes, Textures, and Animations
 
-*   **Shapes:** The background should feature large, clean, geometric shapes inspired by the reference image (circles and semi-circles). These shapes should use the `Tangerine Blaze`, `Lime Zest`, and `Royal Blue` colors.
-*   **Texture:** A subtle grain/noise texture should be overlaid on the entire application to add depth and a tactile feel, just like in the reference image.
-*   **Animations:** Transitions should remain quick and snappy to feel modern and responsive.
+*   **Shapes:** The background will feature large, clean geometric shapes (circles, semi-circles) from the reference image. They will use the `Tangerine Blaze` and `Lime Zest` colors at a very low opacity (`10-15%`) so they appear as subtle, ghost-like forms in the deep blue background.
+*   **Texture:** A subtle grain/noise texture will be overlaid on the entire application to add depth and a tactile, non-digital feel.
+*   **Animations:** Transitions will be quick and responsive.
     *   **CSS:** `transition: all 0.15s ease-out;`
 
 ### 4. Output Styling (PDF & Google Slides)
 
-This styling remains unchanged in its philosophy: prioritize readability and professionalism with a subtle link back to the main application's branding.
+This styling philosophy is **unchanged** and is critical for the project's success. The exported documents must prioritize readability and a professional, academic feel.
 
-*   **Guiding Principle:** The exported document is a clean, functional tool for studying.
+*   **Theme:** Minimalist and clean.
 *   **Background:** Always `export-background` (`#FFFFFF`).
-*   **Text:** All text uses `export-text` (`#111111`).
-*   **Typography:**
-    *   **Headings:** `Inter`, Bold (700).
-    *   **Body:** `Inter`, Regular (400).
-*   **Branding Accents:**
-    *   The `export-accent` color (`#1A0088`) should be used *only* for:
-        *   Underlines for major section headings.
-        *   Bulleted list points.
-        *   A single, small logo or graphic in the document's footer or master slide.
-
+*   **Text:** Always `export-text` (`#111111`).
+*   **Typography:** All text uses the `Inter` typeface for consistency and readability.
+*   **Branding:** The `export-accent` color (`#1A0088`) is used sparingly for heading underlines or a small footer logo.

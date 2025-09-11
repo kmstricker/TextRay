@@ -1,44 +1,39 @@
 
+## UI Rules for TextRay (Vibrant Dark Edition)
 
-## UI Rules for TextRay (Neobrutalist Edition)
-
-This document defines the visual and interaction guidelines for building user interface components, ensuring a consistent and accessible Neobrutalist style.
+This document defines the visual and interaction guidelines for building user interface components based on a dark, high-contrast, and colorful theme.
 
 ### 1. Design Principles
 
-*   **Bold Expression:** The UI should be unapologetically bold and expressive. We embrace asymmetry, strong shapes, and high contrast to create a memorable visual experience.
-*   **Structured Chaos:** The "raw" aesthetic is intentional and contained. While the background and layout may feel chaotic, the functional components (buttons, forms, cards) are rigidly structured and predictable to ensure usability.
-*   **Unyielding Clarity:** Readability is paramount. All functional text will be placed on solid, high-contrast backgrounds. The aesthetic must never compromise the user's ability to understand and interact with the application.
+*   **Immersive Depth:** The application embraces a dark theme, using layers of deep color to create a focused and immersive environment.
+*   **Vibrant Clarity:** Readability is achieved not with dark-on-light, but with bright-on-dark. All functional text and interactive elements will use the brightest colors from the palette to ensure they are instantly legible and clear.
+*   **Intentional Contrast:** The design uses high-energy color combinations to guide the user's eye. The most important actions will always be assigned the most vibrant accent color.
 
 ### 2. Layout Guidelines
 
-*   **Asymmetrical Grid:** The layout will avoid a simple, centered column. Instead, components will be placed on a loose grid, often aligned to the left or right, creating dynamic negative space. For example, the file uploader might be a large card on the left, with the progress view appearing as a separate card on the right.
-*   **Layered Backgrounds:** The background will not be a single color. It will consist of a base color with abstract, irregular geometric shapes layered on top. These shapes are purely decorative and will sit behind the main content.
-*   **Content Containers:** All interactive content and text will be placed inside "cards" or containers. These containers will have:
-    *   A solid, high-contrast background color.
-    *   A thick, heavy, solid black outline (`2px` or `3px`) (text-and-outline color (#1A0088)).
-    *   A hard, black drop-shadow (e.g., a solid box offset by `4px` on the X and Y axes, text-and-outline color (#1A0088)).
+*   **Layered Background:** The base background is a deep, solid color. Decorative geometric shapes (circles, semi-circles) will be layered behind the main content containers, using muted tones of the accent colors to add visual interest without distraction.
+*   **Content Containers (Cards):** All interactive content will be placed in card components. To create a subtle sense of depth on the dark background, these cards will have:
+    *   A background color that is a slightly lighter, less saturated shade of the main background.
+    *   A thin, vibrant outline using an accent color (`Lime Zest`) to clearly define its edges.
+    *   No drop shadows are needed; the color contrast and outlines will define the space.
 
 ### 3. Interaction Guidelines
 
 *   **Buttons:**
-    *   **Default State:** Solid background color, thick black border, and a hard black drop-shadow. Text is uppercase and heavy.
-    *   **Hover State:** The drop-shadow disappears and the button lifts (`transform: translate(4px, 4px);`). The transition should be instant and snappy, not eased.
-    *   **Active State:** The button appears fully pressed, with no shadow and no transform.
+    *   **Primary Button:** Solid `Tangerine Blaze` background. The text on the button should be `Royal Blue` for maximum contrast and thematic consistency.
+    *   **Hover State:** The button should brighten slightly and/or its outline should become more prominent.
+    *   **Active State:** The button should appear to press down with a subtle inset shadow effect.
 *   **File Upload Area:**
-    *   A large card container with a thick, dashed black border.
-    *   On `drag-over`, the background of the card should flash to a vibrant accent color.
+    *   A large container with a vibrant, dashed outline (`Lime Zest`).
+    *   On `drag-over`, the entire container's background should pulse with the `Tangerine Blaze` color.
 *   **Progress Bars:**
-    *   The track should be a container with a thick black border and a muted background color.
-    *   The fill should be a vibrant, solid accent color with no gradient. The fill animation should be linear and direct.
+    *   The track should be a dark, muted version of the main background.
+    *   The fill should be a solid, vibrant `Tangerine Blaze`.
 *   **Collapsible Outline:**
-    *   The entire outline will be housed in a large card.
-    *   Each collapsible item will have a thick black bottom border, creating a stacked, ledger-like feel.
-    *   Icons (chevrons) will be stark and simple.
+    *   Each item will be separated by a thin `Lime Zest` border. The text will be the primary light text color.
 
 ### 4. Accessibility (WCAG 2.1 AA)
 
-*   **Critical Contrast:** Despite the clashing background colors, the contrast between **text and its direct container background** is non-negotiable. It must meet or exceed the 4.5:1 ratio. For example, black text on the bright green container background.
-*   **Definitive Outlines:** The heavy black outlines on all components help clearly define the boundaries of interactive elements, which is a benefit for accessibility.
-*   **Obvious Focus States:** Focus states must be unmissable. The focused element should have a secondary, vibrant outline (e.g., in `theme-purple`) applied *outside* of the main black border.
+*   **Critical Contrast:** The contrast ratio between the **light text and the dark background** is the highest priority. All text must have a contrast ratio of at least **4.5:1** against its direct background color. This will be rigorously checked.
+*   **Focus States:** All interactive elements must have an unmissable focus state. A `2px` solid outline in `Tangerine Blaze` will be used to indicate focus.
 

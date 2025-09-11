@@ -31,8 +31,8 @@ export function BrutalCard({
 }: BrutalCardProps) {
   const baseClasses = [
     "relative",
-    "border-[3px]",
-    "border-[var(--color-text-and-outline)]",
+    "border-[2px]",
+    "border-[var(--color-text-secondary)]",
     "transition-all",
     "duration-150",
     "ease-out"
@@ -40,19 +40,17 @@ export function BrutalCard({
 
   const variantClasses = {
     default: [
-      "bg-white",
-      "shadow-[4px_4px_0px_var(--color-text-and-outline)]"
+      "bg-[var(--color-background-container)]"
     ],
     upload: [
       isDragOver 
-        ? "bg-[var(--color-accent-secondary)]" 
-        : "bg-white",
+        ? "bg-[var(--color-accent-primary)]" 
+        : "bg-[var(--color-background-container)]",
       "border-dashed",
-      "shadow-[4px_4px_0px_var(--color-text-and-outline)]"
+      isDragOver ? "border-[var(--color-text-primary)]" : "border-[var(--color-text-secondary)]"
     ],
     progress: [
-      "bg-white",
-      "shadow-[4px_4px_0px_var(--color-text-and-outline)]"
+      "bg-[var(--color-background-container)]"
     ]
   };
 
