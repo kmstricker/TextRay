@@ -9,13 +9,12 @@ This document defines the visual and interaction guidelines for building user in
 *   **Vibrant Clarity:** Readability is achieved not with dark-on-light, but with bright-on-dark. All functional text and interactive elements will use the brightest colors from the palette to ensure they are instantly legible and clear.
 *   **Intentional Contrast:** The design uses high-energy color combinations to guide the user's eye. The most important actions will always be assigned the most vibrant accent color.
 
-### 2. Layout Guidelines
+### 2. Layout Guidelines 
 
-*   **Layered Background:** The base background is a deep, solid color. Decorative geometric shapes (circles, semi-circles) will be layered behind the main content containers, using muted tones of the accent colors to add visual interest without distraction.
-*   **Content Containers (Cards):** All interactive content will be placed in card components. To create a subtle sense of depth on the dark background, these cards will have:
-    *   A background color that is a slightly lighter, less saturated shade of the main background.
-    *   A thin, vibrant outline using an accent color (`Lime Zest`) to clearly define its edges.
-    *   No drop shadows are needed; the color contrast and outlines will define the space.
+*   **Layered Background:** The base background is a deep, solid color (`background-main`). The **stylized animal graphics** are a new decorative layer. They are to be rendered at a very low opacity and must always sit behind the main content containers.
+*   **Content Containers (Cards):** All interactive content will be placed in card components. These cards sit **on top** of the decorative background graphics, effectively "masking" them to create a clean, readable surface for text and controls. The card styles remain:
+    *   A background color of `background-container`.
+    *   A thin, vibrant `text-secondary` outline to define its edges.
 
 ### 3. Interaction Guidelines
 
