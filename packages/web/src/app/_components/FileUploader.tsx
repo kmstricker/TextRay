@@ -169,17 +169,17 @@ export function FileUploader() {
     <div className="w-full max-w-2xl mx-auto">
       <AnimatePresence mode="wait">
         {!state.file ? (
-          // File Upload Zone - Notebook Style
+          // File Upload Zone
           <motion.div
             key="upload-zone"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className={`
-              relative p-12 text-center transition-all duration-200 transform -rotate-1
+              relative border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-200
               ${state.isDragOver 
-                ? "ink-border bg-[var(--color-highlighter-yellow)] mix-blend-multiply" 
-                : "ink-border-dashed hover:ink-border"
+                ? "border-blue-400 bg-blue-50" 
+                : "border-slate-300 bg-white hover:border-blue-300 hover:bg-blue-50/50"
               }
             `}
             onDragOver={handleDragOver}
@@ -193,116 +193,108 @@ export function FileUploader() {
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             />
             
-            <div className="space-y-6">
-              <div className="mx-auto w-20 h-20 ink-border-dashed flex items-center justify-center transform rotate-2">
-                <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            <div className="space-y-4">
+              <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                <svg className="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
               </div>
               
               <div>
-                <h3 className="text-2xl mb-4 highlighter-effect" style={{ fontFamily: 'var(--font-header)' }}>
+                <h3 className="text-xl font-semibold text-slate-900 mb-2">
                   Upload Your Textbook
                 </h3>
-                <p className="text-lg mb-4 leading-relaxed" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                <p className="text-slate-600 mb-4">
                   Drag and drop your PDF file here, or click to browse
                 </p>
-                <p className="text-base opacity-75" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                <p className="text-sm text-slate-500">
                   Supports PDF files up to 700MB
                 </p>
               </div>
             </div>
           </motion.div>
         ) : (
-          // File Selected/Processing View - Notebook Style
+          // File Selected/Processing View
           <motion.div
             key="processing-zone"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="ink-border p-8 transform rotate-1"
+            className="bg-white rounded-2xl border border-slate-200 p-8"
           >
-            <div className="space-y-8">
+            <div className="space-y-6">
               {/* File Info */}
-              <div className="flex items-center gap-6">
-                <div className="w-16 h-16 ink-border-dashed flex items-center justify-center transform -rotate-2">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                  <svg className="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl mb-1 highlighter-effect" style={{ fontFamily: 'var(--font-header)' }}>
-                    {state.file.name}
-                  </h3>
-                  <p className="text-base" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                  <h3 className="font-semibold text-slate-900">{state.file.name}</h3>
+                  <p className="text-sm text-slate-600">
                     {(state.file.size / (1024 * 1024)).toFixed(1)} MB
                   </p>
                 </div>
                 <button
                   onClick={handleReset}
                   disabled={state.isUploading}
-                  className="hand-drawn-btn p-3 disabled:opacity-50"
+                  className="p-2 text-slate-400 hover:text-slate-600 disabled:opacity-50"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
 
-              {/* Progress Bar - Highlighter Style */}
+              {/* Progress Bar */}
               {state.isUploading && (
-                <div className="space-y-4">
-                  <div className="flex justify-between text-lg" style={{ fontFamily: 'var(--font-handwritten)' }}>
-                    <span>Uploading...</span>
-                    <span className="highlighter-effect">{state.uploadProgress}%</span>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-slate-600">Uploading...</span>
+                    <span className="text-slate-900 font-medium">{state.uploadProgress}%</span>
                   </div>
-                  <div className="progress-highlighter h-6">
+                  <div className="w-full bg-slate-200 rounded-full h-2">
                     <div 
-                      className="progress-fill"
+                      className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                       style={{ width: `${state.uploadProgress}%` }}
                     />
                   </div>
                 </div>
               )}
 
-              {/* Error Message - Hand-drawn style */}
+              {/* Error Message */}
               {state.error && (
-                <div className="ink-border p-6 bg-[var(--color-highlighter-pink)] mix-blend-multiply">
-                  <div className="flex items-center gap-3">
-                    <svg className="w-6 h-6 transform rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
                     </svg>
-                    <span className="text-lg" style={{ fontFamily: 'var(--font-handwritten)' }}>
-                      {state.error}
+                    <span className="text-red-700 text-sm">{state.error}</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Success Message */}
+              {state.jobId && (
+                <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span className="text-green-700 text-sm">
+                      Upload successful! Job ID: <code className="font-mono">{state.jobId}</code>
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* Success Message - Hand-drawn style */}
-              {state.jobId && (
-                <div className="ink-border p-6 bg-[var(--color-highlighter-green)] mix-blend-multiply">
-                  <div className="flex items-center gap-3">
-                    <svg className="w-6 h-6 transform -rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <div style={{ fontFamily: 'var(--font-handwritten)' }}>
-                      <p className="text-lg mb-1">Upload successful!</p>
-                      <p className="text-base opacity-75">
-                        Job ID: <span className="highlighter-effect font-mono">{state.jobId}</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Action Button - Hand-drawn style */}
+              {/* Action Button */}
               {!state.jobId && (
                 <button
                   onClick={handleProcessText}
                   disabled={state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending}
-                  className="w-full hand-drawn-btn py-4 px-8 text-xl disabled:opacity-50"
-                  style={{ fontFamily: 'var(--font-handwritten)' }}
+                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
                 >
                   {state.isUploading ? "Uploading..." : "Process Text"}
                 </button>
