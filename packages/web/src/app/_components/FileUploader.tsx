@@ -246,6 +246,14 @@ export function FileUploader() {
     setState(initialState);
   }, []);
 
+  /**
+   * Cancels the current upload process.
+   */
+  const handleCancelUpload = useCallback(() => {
+    // Reset to initial state to cancel upload
+    setState(initialState);
+  }, []);
+
   return (
     <div>
       <AnimatePresence mode="wait">
@@ -260,9 +268,11 @@ export function FileUploader() {
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            style={{ position: 'relative' }}
+            onClick={() => document.getElementById('file-input')?.click()}
+            style={{ position: 'relative', cursor: 'pointer' }}
           >
             <input
+              id="file-input"
               type="file"
               accept=".pdf"
               onChange={handleFileInputChange}
@@ -272,7 +282,8 @@ export function FileUploader() {
                 width: '100%',
                 height: '100%',
                 opacity: 0,
-                cursor: 'pointer'
+                cursor: 'pointer',
+                pointerEvents: 'none'
               }}
             />
             
@@ -349,22 +360,42 @@ export function FileUploader() {
                 <div className="progress-container">
                   <div className="progress-text">
                     <span>{state.currentStep}</span>
-                    <span>{state.uploadProgress}%</span>
+                    <div className="flex items-center gap-4">
+                      <span style={{ fontWeight: '600', color: 'var(--accent-primary)' }}>{state.uploadProgress}%</span>
+                      <button
+                        onClick={handleCancelUpload}
+                        className="btn btn-secondary"
+                        style={{ 
+                          padding: 'var(--space-2)', 
+                          minWidth: 'auto', 
+                          height: 'auto',
+                          fontSize: '12px'
+                        }}
+                        title="Cancel upload"
+                      >
+                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                   <div className="progress-bar">
                     <div 
                       className="progress-fill"
-                      style={{ width: `${state.uploadProgress}%` }}
+                      style={{ 
+                        width: `${state.uploadProgress}%`,
+                        background: 'var(--accent-primary)'
+                      }}
                     />
                   </div>
                   <div className="progress-description">
                     {PROCESSING_STEPS.find(step => step.name === state.currentStep)?.description || "Processing your file..."}
-                    {state.estimatedTimeRemaining > 0 && (
-                      <span>
-                        {" • "}Estimated time remaining: {formatTimeRemaining(state.estimatedTimeRemaining)}
-                      </span>
-                    )}
                   </div>
+                  {state.estimatedTimeRemaining > 0 && (
+                    <div className="progress-description" style={{ marginTop: 'var(--space-2)', fontStyle: 'italic' }}>
+                      Estimated time remaining: {formatTimeRemaining(state.estimatedTimeRemaining)}
+                    </div>
+                  )}
                 </div>
               )}
 
