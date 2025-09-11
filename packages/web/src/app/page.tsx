@@ -1,7 +1,7 @@
 /**
  * @file page.tsx
- * @description Main landing page for TextRay application implementing the new
- * UI and theming guidelines with decorative frame and typography system.
+ * @description Clean, professional main page for TextRay with minimalistic design
+ * focused on readability and user experience.
  */
 
 import { HydrateClient } from "~/trpc/server";
@@ -10,16 +10,14 @@ import { FileUploader } from "~/app/_components/FileUploader";
 export default function Home() {
   return (
     <HydrateClient>
-      <div className="main-content">
+      <div className="container py-8">
         {/* Header */}
-        <header className="mb-8">
-          <div className="flex items-center gap-4 mb-6">
-            <div 
-              className="rounded-lg p-3 shadow-sm"
-              style={{ backgroundColor: 'var(--theme-pink)' }}
-            >
+        <header className="mb-12">
+          <div className="flex items-center gap-4 mb-2">
+            <div className="file-icon">
               <svg
-                className="h-8 w-8 text-white"
+                width="20"
+                height="20"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -33,8 +31,8 @@ export default function Home() {
               </svg>
             </div>
             <div>
-              <h1>TextRay</h1>
-              <p className="text-secondary text-small">
+              <h1 className="text-2xl font-bold text-primary">TextRay</h1>
+              <p className="text-secondary text-sm">
                 AI-powered veterinary radiology study guide generator
               </p>
             </div>
@@ -43,81 +41,75 @@ export default function Home() {
 
         {/* Hero Section */}
         <section className="text-center mb-12">
-          <h2 className="mb-6">
+          <h2 className="text-4xl font-bold mb-6">
             Transform Your Textbooks into Study Guides
           </h2>
-          <p className="text-xl mb-8" style={{ maxWidth: '600px', margin: '0 auto 2rem' }}>
+          <p className="text-lg text-secondary mb-8 max-w-2xl mx-auto">
             Upload your veterinary radiology textbook and let AI create structured, 
             interactive study materials for board exam preparation.
           </p>
         </section>
 
         {/* File Upload Component */}
-        <section className="mb-16">
+        <section className="mb-16 max-w-2xl mx-auto">
           <FileUploader />
         </section>
 
         {/* Features Section */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="text-center p-6 rounded-lg shadow-sm" style={{ backgroundColor: 'white' }}>
-            <div 
-              className="rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center"
-              style={{ backgroundColor: 'rgba(0, 169, 165, 0.1)' }}
-            >
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="card text-center">
+            <div className="file-icon mx-auto mb-4">
               <svg 
-                className="h-8 w-8" 
+                width="20"
+                height="20"
                 fill="none" 
                 viewBox="0 0 24 24" 
-                stroke="var(--theme-cyan)"
+                stroke="currentColor"
                 strokeWidth={2}
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
               </svg>
             </div>
-            <h3 className="mb-3">Easy Upload</h3>
-            <p className="text-secondary text-small">
+            <h3 className="text-lg font-semibold mb-2">Easy Upload</h3>
+            <p className="text-secondary text-sm">
               Simply drag and drop your PDF textbook to get started
             </p>
           </div>
           
-          <div className="text-center p-6 rounded-lg shadow-sm" style={{ backgroundColor: 'white' }}>
-            <div 
-              className="rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center"
-              style={{ backgroundColor: 'rgba(217, 3, 104, 0.1)' }}
-            >
+          <div className="card text-center">
+            <div className="file-icon mx-auto mb-4">
               <svg 
-                className="h-8 w-8" 
+                width="20"
+                height="20"
                 fill="none" 
                 viewBox="0 0 24 24" 
-                stroke="var(--theme-pink)"
+                stroke="currentColor"
                 strokeWidth={2}
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
               </svg>
             </div>
-            <h3 className="mb-3">AI Analysis</h3>
-            <p className="text-secondary text-small">
+            <h3 className="text-lg font-semibold mb-2">AI Analysis</h3>
+            <p className="text-secondary text-sm">
               Advanced AI extracts key concepts and imaging characteristics
             </p>
           </div>
           
-          <div className="text-center p-6 rounded-lg shadow-sm" style={{ backgroundColor: 'white' }}>
-            <div 
-              className="rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center"
-              style={{ backgroundColor: 'rgba(125, 2, 59, 0.1)' }}
-            >
+          <div className="card text-center">
+            <div className="file-icon mx-auto mb-4">
               <svg 
-                className="h-8 w-8" 
+                width="20"
+                height="20"
                 fill="none" 
                 viewBox="0 0 24 24" 
-                stroke="var(--overprint-mix)"
+                stroke="currentColor"
                 strokeWidth={2}
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
               </svg>
             </div>
-            <h3 className="mb-3">Export Options</h3>
-            <p className="text-secondary text-small">
+            <h3 className="text-lg font-semibold mb-2">Export Options</h3>
+            <p className="text-secondary text-sm">
               Generate clean PDFs or Google Slides presentations
             </p>
           </div>

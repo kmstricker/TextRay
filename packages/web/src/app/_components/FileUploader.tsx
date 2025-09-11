@@ -1,12 +1,12 @@
 /**
  * @file FileUploader.tsx
- * @description Main file upload component for TextRay. Handles drag-and-drop upload,
- * file validation, progress tracking, and job creation for PDF processing.
+ * @description Professional file upload component with detailed progress tracking,
+ * time estimates, and comprehensive user feedback for TextRay PDF processing.
  */
 
 "use client";
 
-import { useState, useCallback, type DragEvent, type ChangeEvent } from "react";
+import { useState, useCallback, useEffect, type DragEvent, type ChangeEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { api } from "~/trpc/react";
@@ -18,6 +18,9 @@ interface UploadState {
   isDragOver: boolean;
   jobId: string | null;
   error: string | null;
+  currentStep: string;
+  estimatedTimeRemaining: number;
+  startTime: number | null;
 }
 
 const initialState: UploadState = {
@@ -27,7 +30,19 @@ const initialState: UploadState = {
   isDragOver: false,
   jobId: null,
   error: null,
+  currentStep: "",
+  estimatedTimeRemaining: 0,
+  startTime: null,
 };
+
+// Processing steps with estimated durations (in seconds)
+const PROCESSING_STEPS = [
+  { name: "Uploading file", duration: 30, description: "Securely uploading your PDF to cloud storage" },
+  { name: "Starting job", duration: 5, description: "Initializing processing pipeline" },
+  { name: "Converting PDF", duration: 120, description: "Converting PDF to structured text format" },
+  { name: "AI Analysis", duration: 180, description: "Extracting key concepts and imaging characteristics" },
+  { name: "Creating outline", duration: 60, description: "Organizing content into study guide format" },
+];
 
 export function FileUploader() {
   const [state, setState] = useState<UploadState>(initialState);
@@ -35,6 +50,31 @@ export function FileUploader() {
   // tRPC mutations
   const requestUploadUrl = api.upload.requestUploadUrl.useMutation();
   const startProcessingJob = api.upload.startProcessingJob.useMutation();
+
+  /**
+   * Formats time remaining into readable format
+   */
+  const formatTimeRemaining = useCallback((seconds: number): string => {
+    if (seconds < 60) return `${Math.round(seconds)}s`;
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.round(seconds % 60);
+    return `${minutes}m ${remainingSeconds}s`;
+  }, []);
+
+  /**
+   * Updates estimated time remaining based on current progress
+   */
+  const updateTimeEstimate = useCallback((progress: number, stepIndex: number) => {
+    if (!state.startTime) return;
+    
+    const elapsed = (Date.now() - state.startTime) / 1000;
+    const totalEstimatedTime = PROCESSING_STEPS.reduce((sum, step) => sum + step.duration, 0);
+    const progressRatio = progress / 100;
+    const estimatedTotal = elapsed / progressRatio;
+    const remaining = Math.max(0, estimatedTotal - elapsed);
+    
+    setState(prev => ({ ...prev, estimatedTimeRemaining: remaining }));
+  }, [state.startTime]);
 
   /**
    * Validates if the selected file meets requirements.
@@ -68,6 +108,9 @@ export function FileUploader() {
       error: null,
       uploadProgress: 0,
       jobId: null,
+      currentStep: "",
+      estimatedTimeRemaining: 0,
+      startTime: null,
     }));
   }, [validateFile]);
 
@@ -105,15 +148,28 @@ export function FileUploader() {
   }, [handleFileSelect]);
 
   /**
-   * Uploads file to GCS and starts processing job.
+   * Uploads file to GCS and starts processing job with detailed progress tracking.
    */
   const handleProcessText = useCallback(async () => {
     if (!state.file) return;
 
-    setState(prev => ({ ...prev, isUploading: true, error: null }));
+    setState(prev => ({ 
+      ...prev, 
+      isUploading: true, 
+      error: null,
+      startTime: Date.now(),
+      currentStep: PROCESSING_STEPS[0]!.name,
+      estimatedTimeRemaining: PROCESSING_STEPS.reduce((sum, step) => sum + step.duration, 0)
+    }));
 
     try {
       // Step 1: Get signed upload URL
+      setState(prev => ({ 
+        ...prev, 
+        currentStep: PROCESSING_STEPS[0]!.name,
+        uploadProgress: 5 
+      }));
+
       const uploadUrlResult = await requestUploadUrl.mutateAsync({
         filename: state.file.name,
         contentType: state.file.type,
@@ -121,6 +177,8 @@ export function FileUploader() {
       });
 
       // Step 2: Upload file to GCS with progress tracking
+      setState(prev => ({ ...prev, uploadProgress: 10 }));
+      
       await axios.put(uploadUrlResult.signedUrl, state.file, {
         headers: {
           "Content-Type": state.file.type,
@@ -128,12 +186,21 @@ export function FileUploader() {
         onUploadProgress: (progressEvent) => {
           if (progressEvent.total) {
             const progress = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-            setState(prev => ({ ...prev, uploadProgress: progress }));
+            // Map upload progress to 10-70% of total progress
+            const mappedProgress = 10 + (progress * 0.6);
+            setState(prev => ({ ...prev, uploadProgress: mappedProgress }));
+            updateTimeEstimate(mappedProgress, 0);
           }
         },
       });
 
       // Step 3: Start processing job
+      setState(prev => ({ 
+        ...prev, 
+        currentStep: PROCESSING_STEPS[1]!.name,
+        uploadProgress: 75 
+      }));
+
       const jobResult = await startProcessingJob.mutateAsync({
         gcsFilename: uploadUrlResult.gcsFilename,
         originalFilename: state.file.name,
@@ -145,18 +212,31 @@ export function FileUploader() {
         jobId: jobResult.jobId,
         isUploading: false,
         uploadProgress: 100,
+        currentStep: "Upload complete",
+        estimatedTimeRemaining: 0,
       }));
 
     } catch (error) {
-      console.error("Upload failed:", error);
+      console.error("Processing failed:", error);
+      
+      // Extract more specific error message
+      let errorMessage = "Failed to start processing job";
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      } else if (typeof error === 'object' && error !== null && 'message' in error) {
+        errorMessage = String(error.message);
+      }
+
       setState(prev => ({
         ...prev,
-        error: error instanceof Error ? error.message : "Upload failed",
+        error: errorMessage,
         isUploading: false,
         uploadProgress: 0,
+        currentStep: "",
+        estimatedTimeRemaining: 0,
       }));
     }
-  }, [state.file, requestUploadUrl, startProcessingJob]);
+  }, [state.file, requestUploadUrl, startProcessingJob, updateTimeEstimate]);
 
   /**
    * Resets the component to initial state.
@@ -166,7 +246,7 @@ export function FileUploader() {
   }, []);
 
   return (
-    <div style={{ width: '100%', maxWidth: '600px', margin: '0 auto' }}>
+    <div className="w-full">
       <AnimatePresence mode="wait">
         {!state.file ? (
           // File Upload Zone
@@ -175,7 +255,7 @@ export function FileUploader() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className={`upload-area ${state.isDragOver ? 'drag-over' : ''}`}
+            className={`upload-zone ${state.isDragOver ? 'drag-over' : ''}`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
@@ -195,35 +275,26 @@ export function FileUploader() {
               }}
             />
             
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-              <div 
-                className="rounded-full shadow-sm"
-                style={{
-                  width: '64px',
-                  height: '64px',
-                  backgroundColor: 'rgba(0, 169, 165, 0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}
-              >
+            <div className="flex flex-col items-center gap-6">
+              <div className="file-icon" style={{ width: '64px', height: '64px' }}>
                 <svg 
-                  style={{ width: '32px', height: '32px' }}
+                  width="32"
+                  height="32"
                   fill="none" 
                   viewBox="0 0 24 24" 
-                  stroke="var(--theme-cyan)"
+                  stroke="currentColor"
                   strokeWidth={2}
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
               </div>
               
-              <div>
-                <h3 className="mb-3">Upload Your Textbook</h3>
-                <p className="mb-4">
+              <div className="text-center">
+                <h3 className="text-xl font-semibold mb-2">Upload Your Textbook</h3>
+                <p className="text-secondary mb-4">
                   Drag and drop your PDF file here, or click to browse
                 </p>
-                <p className="text-small text-secondary">
+                <p className="text-sm text-muted">
                   Supports PDF files up to 700MB
                 </p>
               </div>
@@ -236,72 +307,48 @@ export function FileUploader() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="rounded-lg shadow p-8"
-            style={{ backgroundColor: 'white' }}
+            className="card"
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div className="flex flex-col gap-6">
               {/* File Info */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div 
-                  className="rounded-lg shadow-sm"
-                  style={{
-                    width: '48px',
-                    height: '48px',
-                    backgroundColor: 'rgba(217, 3, 104, 0.1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}
-                >
+              <div className="file-info">
+                <div className="file-icon">
                   <svg 
-                    style={{ width: '24px', height: '24px' }}
+                    width="20"
+                    height="20"
                     fill="none" 
                     viewBox="0 0 24 24" 
-                    stroke="var(--theme-pink)"
+                    stroke="currentColor"
                     strokeWidth={2}
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <div style={{ flex: 1 }}>
-                  <h3 className="mb-1">{state.file.name}</h3>
-                  <p className="text-small text-secondary">
+                <div className="file-details">
+                  <div className="file-name">{state.file.name}</div>
+                  <div className="file-size">
                     {(state.file.size / (1024 * 1024)).toFixed(1)} MB
-                  </p>
+                  </div>
                 </div>
-                <button
-                  onClick={handleReset}
-                  disabled={state.isUploading}
-                  style={{
-                    padding: '8px',
-                    background: 'none',
-                    border: 'none',
-                    cursor: state.isUploading ? 'not-allowed' : 'pointer',
-                    opacity: state.isUploading ? 0.5 : 1,
-                    color: 'var(--text-secondary)',
-                    transition: 'var(--transition-standard)'
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!state.isUploading) {
-                      e.currentTarget.style.color = 'var(--text-primary)';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = 'var(--text-secondary)';
-                  }}
-                >
-                  <svg style={{ width: '20px', height: '20px' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+                {!state.isUploading && (
+                  <button
+                    onClick={handleReset}
+                    className="btn-secondary"
+                    style={{ padding: '8px', minWidth: 'auto' }}
+                  >
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                )}
               </div>
 
-              {/* Progress Bar */}
+              {/* Progress Section */}
               {state.isUploading && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span className="text-small text-secondary">Uploading...</span>
-                    <span className="text-small" style={{ fontWeight: 600 }}>{state.uploadProgress}%</span>
+                <div className="progress-container">
+                  <div className="progress-text">
+                    <span className="font-medium">{state.currentStep}</span>
+                    <span className="font-medium">{state.uploadProgress}%</span>
                   </div>
                   <div className="progress-bar">
                     <div 
@@ -309,40 +356,54 @@ export function FileUploader() {
                       style={{ width: `${state.uploadProgress}%` }}
                     />
                   </div>
+                  <div className="progress-description">
+                    {PROCESSING_STEPS.find(step => step.name === state.currentStep)?.description || "Processing your file..."}
+                    {state.estimatedTimeRemaining > 0 && (
+                      <span className="ml-2">
+                        • Estimated time remaining: {formatTimeRemaining(state.estimatedTimeRemaining)}
+                      </span>
+                    )}
+                  </div>
                 </div>
               )}
 
               {/* Error Message */}
               {state.error && (
-                <div className="status-badge error p-4 rounded-lg">
-                  <svg style={{ width: '20px', height: '20px' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <div className="status-badge status-error p-4 rounded">
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
                   </svg>
-                  <span>{state.error}</span>
+                  <div>
+                    <div className="font-medium">Upload Failed</div>
+                    <div className="text-sm mt-1">{state.error}</div>
+                  </div>
                 </div>
               )}
 
               {/* Success Message */}
               {state.jobId && (
-                <div className="status-badge success p-4 rounded-lg">
-                  <svg style={{ width: '20px', height: '20px' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <div className="status-badge status-success p-4 rounded">
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>
-                    Upload successful! Job ID: <code style={{ fontFamily: 'monospace', fontSize: '0.9em' }}>{state.jobId}</code>
-                  </span>
+                  <div>
+                    <div className="font-medium">Upload Successful!</div>
+                    <div className="text-sm mt-1">
+                      Your textbook is being processed. Job ID: <code className="font-mono text-xs">{state.jobId}</code>
+                    </div>
+                  </div>
                 </div>
               )}
 
               {/* Action Button */}
-              {!state.jobId && (
+              {!state.jobId && !state.isUploading && (
                 <button
                   onClick={handleProcessText}
-                  disabled={state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending}
-                  className="btn btn-primary"
-                  style={{ width: '100%', padding: '16px 24px' }}
+                  disabled={requestUploadUrl.isPending || startProcessingJob.isPending}
+                  className="btn btn-primary btn-lg"
+                  style={{ width: '100%' }}
                 >
-                  {state.isUploading ? "Uploading..." : "Process Text"}
+                  Process Textbook
                 </button>
               )}
             </div>
