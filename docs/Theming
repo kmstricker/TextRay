@@ -1,62 +1,52 @@
-## Theme Rules for TextRay
+## Theme Rules for TextRay (Minimalist Professional Edition)
 
-This document establishes the foundational theme elements—colors, typography, and animations—to be used in the construction of all UI components.
+This document establishes the foundational theme elements—colors, typography, and spacing—that define the TextRay professional style.
 
 ### 1. Color Palette
 
-The palette is divided into three categories: vibrant primary colors for the artistic frame, high-contrast neutrals for the UI, and functional accents for status indicators.
+The palette is intentionally simple to create a clean, corporate, and trustworthy feel.
 
-#### Primary Palette (For Decorative Frame & Accents)
-*   **`theme-pink`**: `#D90368` (A vibrant, bold fuchsia)
-*   **`theme-cyan`**: `#00A9A5` (A strong, clear cyan/teal)
-*   **`theme-green`**: `#89FC00` (An electric, vibrant green - *use sparingly as an alternative accent*)
-*   **Overprint Mix**: `#7d023b` (The dark, multiplied color created when pink and cyan overlap. Can be used for strong accents.)
-
-#### Neutral Palette (For UI Content)
-*   **`background-main`**: `#F7F7F7` (A very light, slightly textured off-white for the central pane)
-*   **`text-primary`**: `#222222` (A near-black for body copy for maximum readability)
-*   **`text-secondary`**: `#555555` (A dark gray for labels and less important text)
-*   **`border-light`**: `#DDDDDD` (A light gray for borders and dividers)
-
-#### Status Palette
-*   **`status-success`**: `#28A745` (A standard success green)
-*   **`status-error`**: `#DC3545` (A standard error red)
+#### Primary UI Palette
+*   **`background-main`**: `#FFFFFF` (Pure White)
+*   **`background-card`**: `#F9FAFB` (A very light, neutral gray for card backgrounds)
+*   **`text-primary`**: `#1F2937` (A dark, near-black gray for all headings and primary text)
+*   **`text-secondary`**: `#6B7280` (A medium gray for body copy and less important labels)
+*   **`accent-primary`**: `#059669` (A vibrant, professional green for all primary actions and highlights)
+*   **`border-light`**: `#E5E7EB` (A light gray for borders and dividers)
 
 ### 2. Typography
 
-The typography is designed to balance the bold, "stamped" aesthetic for titles with high readability for all other text.
+The typography is chosen for maximum readability and a clean, modern aesthetic.
 
 #### Typefaces
-*   **Heading Typeface:** **League Spartan**
+*   **Primary Typeface:** **Inter**
     *   **Source:** Google Fonts
-    *   **Why:** A bold, geometric sans-serif with a strong, clean presence that feels modern yet can evoke a "stamped" look when used in uppercase at heavy weights.
-*   **Body Typeface:** **Inter**
-    *   **Source:** Google Fonts
-    *   **Why:** An exceptionally readable sans-serif font designed specifically for computer screens. It offers a wide range of weights for creating a clear visual hierarchy.
+    *   **Why:** A highly versatile and exceptionally readable sans-serif font designed for screens. We will use its variable weights to establish a clear and consistent visual hierarchy for the entire application.
 
 #### Typographic Scale
-*   **H1 (Page Title):** `League Spartan`, Uppercase, Bold (700), `48px`
-*   **H2 (Section Header):** `League Spartan`, Uppercase, Bold (700), `32px`
-*   **H3 (Component Header):** `Inter`, Semibold (600), `24px`
-*   **Body Text:** `Inter`, Regular (400), `16px`
-*   **Labels / Small Text:** `Inter`, Regular (400), `14px`
+*   **H1 (Page Title):** `Inter`, Bold (700), `42px`, Color: `text-primary`
+*   **H2 (Section Header):** `Inter`, Semibold (600), `28px`, Color: `text-primary`
+*   **Body Text:** `Inter`, Regular (400), `16px`, Color: `text-secondary`
+*   **Labels / UI Text:** `Inter`, Medium (500), `14px`, Color: `text-primary`
 
-### 3. Animations & Transitions
+### 3. Spacing & Sizing
 
-Animations should be subtle and quick to keep the interface feeling professional and responsive.
+A consistent spacing and sizing scale is critical for achieving a clean, organized look. All margins, padding, and component sizes should use multiples of a base unit.
 
-*   **Standard Transition:** Apply a standard transition to all interactive elements to smooth out state changes.
-    *   **CSS:** `transition: all 0.2s ease-in-out;`
-*   **Component Fade-In:** When new components appear (like the outline view), they should fade in gently.
-    *   **CSS:** Use an animation that transitions `opacity` from `0` to `1` and `transform` from `translateY(10px)` to `translateY(0px)` over `0.3s`.
+*   **Base Unit:** `4px`
+*   **Examples:**
+    *   Small Padding: `8px` (`2 * 4`)
+    *   Medium Padding: `16px` (`4 * 4`)
+    *   Large Padding: `32px` (`8 * 4`)
+    *   Section Margin: `64px` (`16 * 4`)
+    *   Button Height: `44px`
 
-### 4. Output Styling
+### 4. Output Styling (PDF & Google Slides)
 
-*   **Exported PDF:**
-    *   **Theme:** Purely minimalistic. White background, `text-primary` for all copy.
-    *   **Accents:** Use the `theme-cyan` or `theme-pink` for heading underlines or bullet points to add a subtle touch of branding without sacrificing professionalism.
-    *   **Typography:** Use the `Inter` typeface for everything to maximize readability.
-*   **Exported Google Slides:**
-    *   **Master Slide:** Can feature a small, watermarked anatomical/skeletal graphic in one corner using the `theme-cyan` color at a low opacity.
-    *   **Title Slides:** Use `League Spartan` for the main title.
-    *   **Content Slides:** Use `Inter` for all body content. The primary accent color (`theme-pink`) can be used for text highlights or slide dividers.
+The philosophy for exported documents aligns perfectly with this new theme.
+
+*   **Guiding Principle:** Minimalist, clean, and optimized for reading.
+*   **Background:** `background-main` (`#FFFFFF`).
+*   **Text:** `text-primary` (`#1F2937`).
+*   **Typography:** The `Inter` typeface can be used for perfect consistency, or a clean serif font like **Merriweather** can be used for a more traditional, academic feel.
+*   **Branding Accents:** The `accent-primary` color (`#059669`) can be used sparingly for heading underlines or a small footer logo.

@@ -1,45 +1,42 @@
 
 
-## UI Rules for TextRay
+## UI Rules for TextRay (Minimalist Professional Edition)
 
-This document defines the visual and interaction guidelines for building user interface components. It ensures consistency, usability, and accessibility across the application.
+This document defines the visual and interaction guidelines for building a user interface that is clean, intuitive, and distraction-free, prioritizing usability and a professional aesthetic.
 
 ### 1. Design Principles
 
-*   **Clarity First:** The primary goal of the UI is to be intuitive and readable. Functional elements must always be clear and unambiguous. Aesthetic choices should never compromise usability.
-*   **Contained Artistry:** The application's unique visual identity (the overprint effect) is intentionally contained within a non-interactive "frame." The central content area is a sanctuary of clarity and function.
-*   **Intentional Interaction:** Every interactive element must clearly afford interaction. Users should instantly know what is clickable. Hover and focus states are non-negotiable and must provide immediate visual feedback.
+*   **Clarity Through Simplicity:** The design will be minimal and uncluttered. Every element on the screen must serve a clear purpose. If it's not essential, it's not included.
+*   **Whitespace is a Tool:** Generous and consistent spacing (padding and margins) will be used to separate content, guide the user's eye, and create a calm, organized layout.
+*   **Guided Interaction:** Interactive elements will be clearly delineated and provide immediate, subtle feedback. The user will always know what is clickable and what is happening.
 
 ### 2. Layout Guidelines
 
-*   **Main Layout:** The application will use a single-column layout with a centrally-aligned content pane.
-    *   **Max Width:** The content pane will have a `max-width` of `1280px` to ensure comfortable line lengths on large monitors.
-    *   **Padding:** The content pane will have generous internal padding (e.g., `32px` or `64px`) to create ample white space.
-*   **The Decorative Frame:** The overprint illustrations will be applied as a background to the main `<body>` tag. They will be positioned to be visible in the margins on the left and right of the central content pane on larger screens. On smaller screens, they may be minimally visible or hidden entirely to prioritize content.
+*   **White Background:** The primary application background is clean and white.
+*   **Structured Grid:** All content is aligned to a standard 12-column grid. This ensures a consistent and organized structure.
+*   **Content Sections & Cards:** The UI is broken down into logical sections. Key groups of content (like the file uploader or the final outline) are placed within "cards." These cards will have:
+    *   A very light gray background to subtly lift them off the white page.
+    *   A thin, light gray border.
+    *   A soft, subtle drop-shadow to add a sense of depth and separation.
+    *   A modern, gentle `border-radius` (e.g., `12px` or `16px`).
 
 ### 3. Interaction Guidelines
 
 *   **Buttons:**
-    *   **Default State:** Solid background color from the accent palette. Text is always a high-contrast neutral color (e.g., off-white).
-    *   **Hover State:** The button should slightly lift (`transform: translateY(-2px);`) and/or brighten. A subtle box-shadow can be added.
-    *   **Active State:** The button should depress (`transform: translateY(0px);`).
-    *   **Disabled State:** The button should have reduced opacity (`opacity: 0.5;`) and the cursor should be `not-allowed`.
+    *   **Primary Button:** Solid `accent-primary` background, high-contrast text, and a `border-radius` matching the cards. No border.
+    *   **Secondary/Ghost Button:** Transparent background with a `1px` solid border and text in the `accent-primary` color.
+    *   **Hover State:** Buttons should lighten slightly in color and/or lift with a more pronounced shadow.
 *   **File Upload Area:**
-    *   **Default State:** A large area with a dashed border and clear instructional text ("Drag & Drop PDF or Click to Browse").
-    *   **Hover State (`drag-over`):** The border should become solid and the background color should change to a soft accent color to indicate it's an active drop zone.
+    *   A large card with a dashed, light gray border and clear instructional text.
+    *   On `drag-over`, the border becomes solid and the color changes to the `accent-primary` color.
 *   **Progress Bars:**
-    *   Should be clear and easy to read.
-    *   The track should be a light neutral color.
-    *   The fill should use a primary accent color from the palette.
-*   **Collapsible Outline:**
-    *   Use clear chevron icons (`>` for collapsed, `v` for expanded) to indicate state.
-    *   Nested items should have clear visual indentation.
+    *   Clean and simple. A light gray track with a solid `accent-primary` fill. The bar should have a full `border-radius` to look like a pill.
+*   **Collapsible Outline (Accordion):**
+    *   Each item will be a self-contained bar with a light gray border.
+    *   When an item is clicked, it expands smoothly to reveal the content below. A simple chevron icon on the right will indicate its state (down for collapsed, up for expanded).
 
 ### 4. Accessibility (WCAG 2.1 AA)
 
-*   **Color Contrast:** All functional text (buttons, labels, body copy) must have a contrast ratio of at least **4.5:1** against its background. This rule applies exclusively to the central content pane. Use a contrast checker tool during development.
-*   **Focus States:** All interactive elements (buttons, links, form inputs) **must** have a clearly visible focus outline. A simple, clean ring in the secondary accent color is preferred. Do not use `outline: none;` without providing a highly visible alternative.
-*   **Image Alt Text:**
-    *   The decorative images in the frame are purely aesthetic and should have empty alt tags (`alt=""`) to be ignored by screen readers.
-    *   Any functional images (e.g., textbook images displayed within the outline) must have descriptive alt text.
+*   **High Contrast:** All text must have a contrast ratio of at least **4.5:1** against its background. The dark gray text on a white/light gray background easily meets this standard.
+*   **Clear Focus States:** All interactive elements must have a highly visible focus state. A clean, `2px` outline in the `accent-primary` color is the standard.
 

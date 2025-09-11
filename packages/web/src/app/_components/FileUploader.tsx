@@ -10,6 +10,7 @@ import { useState, useCallback, useEffect, type DragEvent, type ChangeEvent } fr
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { api } from "~/trpc/react";
+import { JobStatus } from "./JobStatus";
 
 interface UploadState {
   file: File | null;
@@ -246,7 +247,7 @@ export function FileUploader() {
   }, []);
 
   return (
-    <div className="w-full">
+    <div>
       <AnimatePresence mode="wait">
         {!state.file ? (
           // File Upload Zone
@@ -255,7 +256,7 @@ export function FileUploader() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className={`upload-zone ${state.isDragOver ? 'drag-over' : ''}`}
+            className={`upload-area ${state.isDragOver ? 'drag-over' : ''}`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
@@ -290,11 +291,11 @@ export function FileUploader() {
               </div>
               
               <div className="text-center">
-                <h3 className="text-xl font-semibold mb-2">Upload Your Textbook</h3>
-                <p className="text-secondary mb-4">
+                <h3 className="mb-2">Upload Your Textbook</h3>
+                <p className="mb-4">
                   Drag and drop your PDF file here, or click to browse
                 </p>
-                <p className="text-sm text-muted">
+                <p className="ui-text">
                   Supports PDF files up to 700MB
                 </p>
               </div>
@@ -333,8 +334,8 @@ export function FileUploader() {
                 {!state.isUploading && (
                   <button
                     onClick={handleReset}
-                    className="btn-secondary"
-                    style={{ padding: '8px', minWidth: 'auto' }}
+                    className="btn btn-secondary"
+                    style={{ padding: '8px', minWidth: 'auto', height: 'auto' }}
                   >
                     <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -347,8 +348,8 @@ export function FileUploader() {
               {state.isUploading && (
                 <div className="progress-container">
                   <div className="progress-text">
-                    <span className="font-medium">{state.currentStep}</span>
-                    <span className="font-medium">{state.uploadProgress}%</span>
+                    <span>{state.currentStep}</span>
+                    <span>{state.uploadProgress}%</span>
                   </div>
                   <div className="progress-bar">
                     <div 
@@ -359,8 +360,8 @@ export function FileUploader() {
                   <div className="progress-description">
                     {PROCESSING_STEPS.find(step => step.name === state.currentStep)?.description || "Processing your file..."}
                     {state.estimatedTimeRemaining > 0 && (
-                      <span className="ml-2">
-                        • Estimated time remaining: {formatTimeRemaining(state.estimatedTimeRemaining)}
+                      <span>
+                        {" • "}Estimated time remaining: {formatTimeRemaining(state.estimatedTimeRemaining)}
                       </span>
                     )}
                   </div>
@@ -369,28 +370,13 @@ export function FileUploader() {
 
               {/* Error Message */}
               {state.error && (
-                <div className="status-badge status-error p-4 rounded">
+                <div className="status-badge status-error p-4">
                   <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
                   </svg>
                   <div>
-                    <div className="font-medium">Upload Failed</div>
-                    <div className="text-sm mt-1">{state.error}</div>
-                  </div>
-                </div>
-              )}
-
-              {/* Success Message */}
-              {state.jobId && (
-                <div className="status-badge status-success p-4 rounded">
-                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <div>
-                    <div className="font-medium">Upload Successful!</div>
-                    <div className="text-sm mt-1">
-                      Your textbook is being processed. Job ID: <code className="font-mono text-xs">{state.jobId}</code>
-                    </div>
+                    <div style={{ fontWeight: 500 }}>Upload Failed</div>
+                    <div className="ui-text" style={{ marginTop: '4px' }}>{state.error}</div>
                   </div>
                 </div>
               )}
@@ -400,7 +386,7 @@ export function FileUploader() {
                 <button
                   onClick={handleProcessText}
                   disabled={requestUploadUrl.isPending || startProcessingJob.isPending}
-                  className="btn btn-primary btn-lg"
+                  className="btn btn-primary"
                   style={{ width: '100%' }}
                 >
                   Process Textbook
@@ -410,6 +396,17 @@ export function FileUploader() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Job Status Display */}
+      {state.jobId && (
+        <JobStatus 
+          jobId={state.jobId} 
+          onComplete={() => {
+            // Could add completion handling here
+            console.log("Job completed successfully!");
+          }}
+        />
+      )}
     </div>
   );
 }
