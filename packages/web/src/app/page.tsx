@@ -14,7 +14,7 @@ export default function Home() {
         {/* Header Section */}
         <div className="content-section fade-in">
           <div className="text-center mb-8">
-            <h1 style={{ fontSize: '56px', fontWeight: '800', marginBottom: '0' }}>
+            <h1 style={{ fontSize: '140px', fontWeight: '800', marginBottom: '0' }}>
               <span style={{ color: 'var(--accent-primary)' }}>Text</span>
               <span style={{ color: 'var(--text-primary)' }}>Ray</span>
             </h1>
