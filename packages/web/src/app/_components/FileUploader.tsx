@@ -166,135 +166,184 @@ export function FileUploader() {
   }, []);
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-3xl mx-auto">
       <AnimatePresence mode="wait">
         {!state.file ? (
-          // File Upload Zone
+          // File Upload Zone - Following UI Guidelines
           <motion.div
             key="upload-zone"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className={`
-              relative border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-200
+              relative border-2 border-dashed rounded-2xl p-16 text-center transition-standard focus-ring
               ${state.isDragOver 
-                ? "border-blue-400 bg-blue-50" 
-                : "border-slate-300 bg-white hover:border-blue-300 hover:bg-blue-50/50"
+                ? "border-[--color-theme-cyan] bg-[--color-theme-cyan]/10" 
+                : "border-[--color-border-light] bg-white hover:border-[--color-theme-cyan] hover:bg-[--color-theme-cyan]/5"
               }
             `}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
+            tabIndex={0}
+            role="button"
+            aria-label="Upload PDF file - drag and drop or click to browse"
           >
             <input
               type="file"
               accept=".pdf"
               onChange={handleFileInputChange}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer focus-ring"
+              aria-label="Choose PDF file"
             />
             
-            <div className="space-y-4">
-              <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-                <svg className="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            <div className="space-y-6">
+              <div className="mx-auto w-20 h-20 bg-[--color-theme-cyan]/15 rounded-full flex items-center justify-center mb-6">
+                <svg 
+                  className="w-10 h-10 text-[--color-theme-cyan]" 
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
               </div>
               
               <div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                <h3 className="text-h3 text-[--color-text-primary] mb-4">
                   Upload Your Textbook
                 </h3>
-                <p className="text-slate-600 mb-4">
-                  Drag and drop your PDF file here, or click to browse
+                <p className="text-lg text-[--color-text-secondary] mb-6 max-w-md mx-auto">
+                  Drag & Drop PDF or Click to Browse
                 </p>
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-[--color-text-secondary] opacity-75">
                   Supports PDF files up to 700MB
                 </p>
               </div>
             </div>
           </motion.div>
         ) : (
-          // File Selected/Processing View
+          // File Selected/Processing View - Following UI Guidelines
           <motion.div
             key="processing-zone"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="bg-white rounded-2xl border border-slate-200 p-8"
+            className="bg-white rounded-2xl border border-[--color-border-light] p-8 shadow-sm"
           >
-            <div className="space-y-6">
+            <div className="space-y-8">
               {/* File Info */}
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              <div className="flex items-center gap-6">
+                <div className="w-14 h-14 bg-[--color-theme-pink]/15 rounded-xl flex items-center justify-center">
+                  <svg 
+                    className="w-7 h-7 text-[--color-theme-pink]" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-slate-900">{state.file.name}</h3>
-                  <p className="text-sm text-slate-600">
-                    {(state.file.size / (1024 * 1024)).toFixed(1)} MB
+                  <h3 className="text-h3 text-[--color-text-primary] mb-1">{state.file.name}</h3>
+                  <p className="text-[--color-text-secondary]">
+                    {(state.file.size / (1024 * 1024)).toFixed(1)} MB PDF
                   </p>
                 </div>
                 <button
                   onClick={handleReset}
                   disabled={state.isUploading}
-                  className="p-2 text-slate-400 hover:text-slate-600 disabled:opacity-50"
+                  className="p-2 text-[--color-text-secondary] hover:text-[--color-theme-pink] disabled:opacity-50 transition-standard focus-ring rounded-lg"
+                  aria-label="Remove file and start over"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
 
-              {/* Progress Bar */}
+              {/* Progress Bar - Following UI Guidelines */}
               {state.isUploading && (
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-600">Uploading...</span>
-                    <span className="text-slate-900 font-medium">{state.uploadProgress}%</span>
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span className="text-[--color-text-secondary]">Uploading to cloud storage...</span>
+                    <span className="text-[--color-text-primary] font-semibold">{state.uploadProgress}%</span>
                   </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
+                  <div className="w-full bg-[--color-border-light] rounded-full h-3">
                     <div 
-                      className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                      className="bg-[--color-theme-cyan] h-3 rounded-full transition-all duration-300"
                       style={{ width: `${state.uploadProgress}%` }}
+                      role="progressbar"
+                      aria-valuenow={state.uploadProgress}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`Upload progress: ${state.uploadProgress}%`}
                     />
                   </div>
                 </div>
               )}
 
-              {/* Error Message */}
+              {/* Error Message - Following Status Colors */}
               {state.error && (
-                <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                <div className="p-6 bg-[--color-status-error]/10 border border-[--color-status-error]/20 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <svg 
+                      className="w-6 h-6 text-[--color-status-error] flex-shrink-0" 
+                      fill="none" 
+                      viewBox="0 0 24 24" 
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
                     </svg>
-                    <span className="text-red-700 text-sm">{state.error}</span>
+                    <span className="text-[--color-status-error] font-medium">{state.error}</span>
                   </div>
                 </div>
               )}
 
-              {/* Success Message */}
+              {/* Success Message - Following Status Colors */}
               {state.jobId && (
-                <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                <div className="p-6 bg-[--color-status-success]/10 border border-[--color-status-success]/20 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <svg 
+                      className="w-6 h-6 text-[--color-status-success] flex-shrink-0" 
+                      fill="none" 
+                      viewBox="0 0 24 24" 
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
-                    <span className="text-green-700 text-sm">
-                      Upload successful! Job ID: <code className="font-mono">{state.jobId}</code>
-                    </span>
+                    <div>
+                      <p className="text-[--color-status-success] font-medium mb-1">Upload successful!</p>
+                      <p className="text-[--color-text-secondary] text-sm">
+                        Processing job created: <code className="font-mono bg-white/60 px-2 py-1 rounded">{state.jobId}</code>
+                      </p>
+                    </div>
                   </div>
                 </div>
               )}
 
-              {/* Action Button */}
+              {/* Action Button - Following Button Guidelines */}
               {!state.jobId && (
                 <button
                   onClick={handleProcessText}
                   disabled={state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending}
-                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+                  className={`
+                    w-full py-4 px-8 rounded-xl font-semibold text-lg text-white
+                    transition-standard focus-ring btn-hover btn-active
+                    ${state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending
+                      ? "bg-[--color-border-light] cursor-not-allowed opacity-50"
+                      : "bg-[--color-theme-pink] hover:bg-[--color-theme-pink]/90"
+                    }
+                  `}
+                  aria-label={state.isUploading ? "Uploading file" : "Start processing textbook"}
                 >
                   {state.isUploading ? "Uploading..." : "Process Text"}
                 </button>

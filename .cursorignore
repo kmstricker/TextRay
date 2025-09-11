@@ -1,0 +1,4 @@
+!packages/web/.env
+!packages/web/.env.example
+!packages/worker/.env.example
+!packages/web/.env.local

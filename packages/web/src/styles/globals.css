@@ -1,6 +1,109 @@
+/**
+ * @file globals.css
+ * @description Global styles and theme configuration for TextRay application.
+ * Implements the color palette, typography, and design tokens from the Theming document.
+ */
+
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+  /* Typography */
+  --font-heading: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* TextRay Color Palette */
+  --color-theme-pink: #D90368;
+  --color-theme-cyan: #00A9A5;
+  --color-theme-green: #89FC00;
+  --color-overprint-mix: #7d023b;
+  
+  /* Neutral Palette */
+  --color-background-main: #F7F7F7;
+  --color-text-primary: #222222;
+  --color-text-secondary: #555555;
+  --color-border-light: #DDDDDD;
+  
+  /* Status Palette */
+  --color-status-success: #28A745;
+  --color-status-error: #DC3545;
+  
+  /* Extend default Tailwind colors */
+  --color-primary: var(--color-theme-pink);
+  --color-secondary: var(--color-theme-cyan);
+  --color-accent: var(--color-overprint-mix);
+}
+
+/* Global Base Styles */
+html {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-background-main);
+}
+
+body {
+  /* Decorative frame background will be added here */
+  background-color: var(--color-background-main);
+}
+
+/* Standard Transition for Interactive Elements */
+.transition-standard {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Component Fade-In Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.3s ease-in-out;
+}
+
+/* Button Interaction States */
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-active:active {
+  transform: translateY(0px);
+}
+
+/* Focus States for Accessibility */
+.focus-ring:focus {
+  outline: 2px solid var(--color-theme-cyan);
+  outline-offset: 2px;
+}
+
+/* Typography Scale */
+.text-h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 48px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.text-h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 32px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.3;
 }
