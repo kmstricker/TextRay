@@ -4,3 +4,4 @@
 !packages/web/.env.local
 !packages/web/.env.local.template
 !packages/worker/.env.local
+docs/notes
