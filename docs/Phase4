@@ -1,0 +1,20 @@
+
+### Phase 4: Outline Generation and Display
+
+**Goal:** To allow the user to see the results of the processing by generating and displaying the interactive, collapsible outline on the frontend.
+
+**Feature: Interactive Outline View**
+
+**Checklist:**
+
+*   `[Frontend]` Create the UI for the post-processing summary (infographic) that displays when a job is `COMPLETE`.
+*   `[Frontend]` Create the "Generate Outline" button.
+*   `[Frontend]` Create a new tRPC query `getOutline(jobId)`.
+*   `[Frontend]` When the "Generate Outline" button is clicked, call the `getOutline` query.
+*   `[Frontend]` Design and build the recursive React components needed to render the nested, collapsible outline (e.g., `OrganSystem`, `Disease`, `Modality` components).
+*   `[Frontend]` The component's data source will be the JSON structure returned from the `getOutline` query.
+*   `[Frontend]` Implement local state management (`useState`) within the components to handle the expanded/collapsed state of each section.
+*   `[Frontend]` Add checkbox inputs to each node in the outline.
+*   `[Frontend]` Implement state management to track which sections the user has selected for export.
+*   `[Backend]` Implement the `getOutline` tRPC endpoint in the Next.js backend. This endpoint will query the PostgreSQL database and return the `outlineStructureJson` for the given `jobId`.
+

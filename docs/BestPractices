@@ -1,0 +1,67 @@
+
+## Best Practices Document: TextRay
+
+### 1. Guiding Principles
+
+This document outlines the development conventions and architectural best practices for the TextRay project. Our core principles are:
+
+*   **Decoupling:** The frontend and backend are separate applications that do not directly depend on each other. They communicate asynchronously via a message broker and a shared database.
+*   **Asynchronicity:** All long-running, resource-intensive tasks are executed in the background. The user interface must never be blocked by heavy processing.
+*   **Statelessness:** The backend worker is ephemeral and stateless. All persistent data (source PDFs, job status, vectorized data) is stored in dedicated, external services (GCS, PostgreSQL, Pinecone).
+*   **Cost Optimization:** The architecture is designed to minimize operational costs by leveraging serverless components and discounted Spot VMs for the most expensive processing tasks.
+
+### 2. Frontend & API Layer (T3 Stack / Next.js)
+
+#### Best Practices:
+*   **Embrace Type Safety:** Leverage TypeScript, tRPC, and Zod to their full potential. Define clear Zod schemas for all API inputs to ensure data is validated at the boundary. This prevents malformed data from ever reaching your backend.
+*   **Prioritize User Feedback:** Since the backend process is slow, the UI must be highly communicative.
+    *   **Use Optimistic Updates:** When a user clicks "Process Text," immediately update the UI to show a "Processing..." state, even before the backend confirms the job has started.
+    *   **Implement Status Polling:** Create a tRPC endpoint (`getJobStatus`) that the frontend can call every 5-10 seconds to fetch the latest status from the PostgreSQL database. This will power the real-time progress bar.
+    *   **Provide Clear Text:** Always accompany progress bars with descriptive text (e.g., "Step 1/3: Converting PDF...") so the user knows what is happening.
+*   **Manage Environment Variables Correctly:**
+    *   Use `.env.local` for all secret keys (database URLs, API keys).
+    *   Prefix any variables that need to be exposed to the browser with `NEXT_PUBLIC_`. All other variables will only be available on the server-side, which is more secure.
+
+#### Limitations & Pitfalls to Avoid:
+*   **Don't Block the UI:** Never perform heavy data processing or wait for long API calls within a standard Next.js API route. These routes have timeouts (typically 10-60 seconds on Vercel) and are not designed for long-running jobs. Their only job is to validate input and kick off a background task.
+*   **Avoid Complex State Management:** For this single-user application, avoid over-engineering with complex state libraries like Redux. React's built-in `useState`, `useReducer`, and `useContext` are more than sufficient.
+
+### 3. Backend Processing (Python / Celery / GCE)
+
+#### Best Practices:
+*   **Design Idempotent Celery Tasks:** This is the most critical practice for using Spot VMs. A task is idempotent if running it multiple times with the same input produces the same result.
+    *   **How-To:** Before starting a major step, check if its output already exists. For example, the task should first check: "Does the Markdown file for this PDF already exist in Cloud Storage?" If yes, skip the `marker-pdf` step and move to the next one. This ensures that if the VM is shut down mid-process, it can resume efficiently without redoing expensive work.
+*   **Treat the Worker as Ephemeral:** The GCE worker VM should be treated as completely disposable.
+    *   **Containerize Everything:** The entire worker environment (Python, dependencies, NVIDIA drivers) should be encapsulated in a **Docker container**. This ensures perfect reproducibility. The GCE startup script's only job should be to install Docker and run the latest container image.
+    *   **No Local Storage:** Do not store any critical or persistent data on the worker's local disk. All inputs must be downloaded from GCS, and all outputs must be uploaded to GCS, Pinecone, or PostgreSQL.
+*   **Securely Manage Secrets:** Do not hardcode API keys in your Python code. Use Google Secret Manager to securely store API keys and service account credentials. The GCE VM can be granted IAM permissions to access these secrets at runtime.
+
+#### Limitations & Pitfalls to Avoid:
+*   **The GPU is a Singleton:** Your worker VM has only one GPU. Even if you configure Celery for higher concurrency (`--concurrency=4`), tasks requiring the GPU (`marker-pdf`) will still form a queue to use that single resource. Do not expect true parallelism for GPU-bound steps on a single machine.
+*   **Memory Management:** A 700 MB PDF can consume a significant amount of RAM during processing. Ensure your `n1-standard-4` machine (15 GB RAM) is sufficient. If you encounter memory errors, this is the first component to upgrade (e.g., to an `n1-highmem-4` with 26 GB RAM).
+
+### 4. AI & Data Pipeline (Marker / Gemini / Pinecone)
+
+#### Best Practices:
+*   **Master Prompt Engineering:** The quality of your Gemini 1.5 Flash output is entirely dependent on the quality of your prompt.
+    *   **Assign a Role:** Start the prompt with: `"You are an expert veterinary radiologist and an expert at data organization. Your task is to..."`
+    *   **Be Explicit:** Clearly define the desired output structure. Ask for the output in a **JSON format** with a specific schema. This makes the output predictable and easy to parse in your Python code, avoiding fragile text splitting.
+    *   **Use the Full Context:** Feed as much of the Markdown text as possible into a single API call to leverage Gemini's large context window. This produces the most coherent and contextually-aware outlines.
+*   **Vectorize with Rich Metadata:** When creating vector embeddings for Pinecone, do not just store the text chunk and its vector. Store rich metadata alongside it:
+    *   `source_page_number`
+    *   `source_chapter`
+    *   `associated_disease` (if identified)
+    *   `contains_image` (boolean)
+    This metadata is invaluable for accurately retrieving information and associating images with their corresponding text in the final outline.
+
+#### Limitations & Pitfalls to Avoid:
+*   **Garbage In, Garbage Out (GIGO):** The entire pipeline is sensitive to the quality of the source PDF. A poorly scanned, image-based PDF with low-quality OCR will produce a poor Markdown conversion, which will lead to a poor AI analysis and a nonsensical outline. This is a fundamental limitation of the technology.
+*   **Monitor API Costs:** While Gemini 1.5 Flash is cost-effective, processing millions of tokens for a large textbook can still incur costs. Set up billing alerts in your Google Cloud account to monitor Gemini and Pinecone usage.
+
+### 5. General Development Conventions
+
+*   **Version Control:** Use Git. Follow a simple feature-branching workflow (`git checkout -b feature/new-outline-view`). Write clear, descriptive commit messages.
+*   **Code Formatting:** Use automated formatters to maintain a consistent style.
+    *   **Python:** `black` and `isort`
+    *   **TypeScript/React:** `prettier`
+*   **Secrets:** **Never, ever commit secret keys, API keys, or `.env` files to your Git repository.** Add them to your `.gitignore` file immediately.

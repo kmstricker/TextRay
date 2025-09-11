@@ -1,0 +1,180 @@
+
+## Housekeeping & Style Guide: TextRay
+
+### 1. Guiding Philosophy
+
+This document establishes the official coding style, file organization, and documentation standards for the TextRay project. Our primary goal is to create a codebase that is **highly navigable, predictable, and exceptionally readable**.
+
+Every convention outlined here serves two purposes:
+1.  To ensure a human developer can understand the purpose and function of any file or code block at a glance.
+2.  To optimize the codebase for analysis and comprehension by AI tools like Cursor, facilitating easier debugging, refactoring, and feature development.
+
+### 2. The Golden Rules (Apply Everywhere)
+
+These three rules are non-negotiable and apply to every file in the project.
+
+1.  **The 250-Line Limit:** No single file should exceed 250 lines of code (including comments and blank lines). This is a hard limit.
+    *   **Reasoning:** This forces the decomposition of complex logic into smaller, single-purpose, and more digestible modules. It dramatically improves AI context comprehension and reduces human cognitive load.
+    *   **Implementation:** If a component, service, or task grows beyond this limit, it must be refactored and split into smaller helper files or sub-components.
+
+2.  **Mandatory File Headers:** Every file must begin with a block comment that explains its purpose and its role within the application.
+
+3.  **Mandatory Function Documentation:** Every function, especially those with parameters or return values, must have a complete documentation block explaining its purpose, parameters, and return value.
+
+### 3. Project Structure (Monorepo)
+
+To keep the frontend and backend codebases separate but managed together, we will use a monorepo structure.
+
+```
+/textray/
+├── packages/
+│   ├── web/         # The Next.js (T3) Frontend Application
+│   └── worker/      # The Python (Celery) Backend Worker
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+---
+
+### 4. Frontend Housekeeping (`packages/web/`)
+
+**Language:** TypeScript
+**Documentation Standard:** TSDoc
+
+#### 4.1. File & Folder Structure
+
+```
+/packages/web/
+└── src/
+    ├── app/                # Next.js App Router: All pages and layouts
+    │   ├── _components/    # Components specific to a route/layout
+    │   ├── layout.tsx
+    │   └── page.tsx
+    ├── components/         # Global, reusable UI components
+    │   ├── ui/             # "Dumb" components: Button.tsx, Input.tsx, etc.
+    │   └── features/       # "Smart" components: FileUploader.tsx, OutlineView.tsx
+    ├── lib/                # Helper functions, utilities, constants
+    │   └── utils.ts
+    ├── server/             # tRPC backend definitions
+    │   ├── api/
+    │   │   ├── routers/    # tRPC routers (e.g., job.ts)
+    │   │   └── root.ts
+    │   └── db/             # Database schema and client (Prisma/Drizzle)
+    └── styles/
+        └── globals.css
+```
+
+#### 4.2. File Header Convention (`.ts`, `.tsx`)
+
+```typescript
+/**
+ * @file FileUploader.tsx
+ * @description This file contains the main React component for the file upload
+ * interface, including drag-and-drop functionality and upload progress display.
+ * It is a feature component used on the main landing page.
+ */
+```
+
+#### 4.3. Function & Component Documentation (TSDoc)
+
+```typescript
+/**
+ * A reusable button component with standardized styling.
+ *
+ * @param {string} variant - The style variant ('primary' or 'secondary').
+ * @param {React.ReactNode} children - The content to display inside the button.
+ * @param {() => void} onClick - The function to execute when the button is clicked.
+ * @returns {JSX.Element} The rendered button element.
+ */
+const Button = ({ variant, children, onClick }: ButtonProps): JSX.Element => {
+  // ... component logic
+};
+```
+
+#### 4.4. Naming Conventions
+*   **Files:** `PascalCase.tsx` for React components. `camelCase.ts` for all other TS files.
+*   **Components:** `PascalCase` (e.g., `ProgressBar`).
+*   **Variables/Functions:** `camelCase` (e.g., `handleFileSelect`).
+
+---
+
+### 5. Backend Housekeeping (`packages/worker/`)
+
+**Language:** Python
+**Documentation Standard:** Google Style Docstrings
+
+#### 5.1. File & Folder Structure
+
+```
+/packages/worker/
+├── src/
+│   └── textray_worker/
+│       ├── tasks/                # Core Celery tasks
+│       │   ├── pipeline.py       # Main task orchestrating the workflow
+│       │   ├── conversion.py     # Task for PDF -> Markdown conversion
+│       │   └── analysis.py       # Task for AI analysis & vectorization
+│       ├── core/                 # Core application logic and setup
+│       │   ├── celery.py         # Celery app initialization and config
+│       │   └── settings.py       # Environment variables and settings
+│       ├── services/             # Clients for external services
+│       │   ├── gcs_client.py     # Google Cloud Storage interactions
+│       │   ├── gemini_client.py  # Gemini API interactions
+│       │   └── pinecone_client.py# Pinecone interactions
+│       └── utils/                # Helper functions, parsers, etc.
+│           └── parsers.py
+├── tests/                        # Unit and integration tests
+├── Dockerfile                    # Container definition for the worker
+├── requirements.txt
+└── main.py                       # Entry point to run the FastAPI app (if needed)
+```
+
+#### 5.2. File Header Convention (`.py`)
+
+```python
+"""File: conversion.py
+
+Description:
+    This module contains the Celery task responsible for converting a PDF file
+    into a Markdown file using the marker-pdf library. This is the first major
+    step in the document processing pipeline.
+"""
+```
+
+#### 5.3. Function Documentation (Google Style)
+
+```python
+def download_pdf_from_gcs(bucket_name: str, source_blob_name: str, destination_file_name: str) -> None:
+    """Downloads a PDF file from Google Cloud Storage to a local path.
+
+    This function handles the interaction with the GCS client to fetch the
+    source PDF file that the user uploaded.
+
+    Args:
+        bucket_name (str): The name of the GCS bucket.
+        source_blob_name (str): The name of the object (file) in the bucket.
+        destination_file_name (str): The local path to save the downloaded file to.
+
+    Returns:
+        None
+
+    Raises:
+        GoogleCloudError: If the file cannot be downloaded.
+    """
+    # ... function logic
+```
+
+#### 5.4. Naming Conventions
+*   **Files/Modules:** `snake_case.py`.
+*   **Classes:** `PascalCase` (e.g., `GCSClient`).
+*   **Variables/Functions:** `snake_case` (e.g., `process_textbook`).
+
+### 6. Version Control (Git)
+
+*   **Branching:** All new work must be done on a feature branch (e.g., `feature/outline-export`).
+*   **Commits:** Commit messages must follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification. This creates a clean, readable history.
+    *   **Examples:**
+        *   `feat: Add real-time progress bar to UI`
+        *   `fix: Correctly handle GCS download errors`
+        *   `docs: Update function documentation in gemini_client.py`
+        *   `refactor: Split pipeline task into smaller modules`

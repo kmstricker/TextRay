@@ -1,0 +1,45 @@
+
+
+## Document 1: UI Rules for TextRay
+
+This document defines the visual and interaction guidelines for building user interface components. It ensures consistency, usability, and accessibility across the application.
+
+### 1. Design Principles
+
+*   **Clarity First:** The primary goal of the UI is to be intuitive and readable. Functional elements must always be clear and unambiguous. Aesthetic choices should never compromise usability.
+*   **Contained Artistry:** The application's unique visual identity (the overprint effect) is intentionally contained within a non-interactive "frame." The central content area is a sanctuary of clarity and function.
+*   **Intentional Interaction:** Every interactive element must clearly afford interaction. Users should instantly know what is clickable. Hover and focus states are non-negotiable and must provide immediate visual feedback.
+
+### 2. Layout Guidelines
+
+*   **Main Layout:** The application will use a single-column layout with a centrally-aligned content pane.
+    *   **Max Width:** The content pane will have a `max-width` of `1280px` to ensure comfortable line lengths on large monitors.
+    *   **Padding:** The content pane will have generous internal padding (e.g., `32px` or `64px`) to create ample white space.
+*   **The Decorative Frame:** The overprint illustrations will be applied as a background to the main `<body>` tag. They will be positioned to be visible in the margins on the left and right of the central content pane on larger screens. On smaller screens, they may be minimally visible or hidden entirely to prioritize content.
+
+### 3. Interaction Guidelines
+
+*   **Buttons:**
+    *   **Default State:** Solid background color from the accent palette. Text is always a high-contrast neutral color (e.g., off-white).
+    *   **Hover State:** The button should slightly lift (`transform: translateY(-2px);`) and/or brighten. A subtle box-shadow can be added.
+    *   **Active State:** The button should depress (`transform: translateY(0px);`).
+    *   **Disabled State:** The button should have reduced opacity (`opacity: 0.5;`) and the cursor should be `not-allowed`.
+*   **File Upload Area:**
+    *   **Default State:** A large area with a dashed border and clear instructional text ("Drag & Drop PDF or Click to Browse").
+    *   **Hover State (`drag-over`):** The border should become solid and the background color should change to a soft accent color to indicate it's an active drop zone.
+*   **Progress Bars:**
+    *   Should be clear and easy to read.
+    *   The track should be a light neutral color.
+    *   The fill should use a primary accent color from the palette.
+*   **Collapsible Outline:**
+    *   Use clear chevron icons (`>` for collapsed, `v` for expanded) to indicate state.
+    *   Nested items should have clear visual indentation.
+
+### 4. Accessibility (WCAG 2.1 AA)
+
+*   **Color Contrast:** All functional text (buttons, labels, body copy) must have a contrast ratio of at least **4.5:1** against its background. This rule applies exclusively to the central content pane. Use a contrast checker tool during development.
+*   **Focus States:** All interactive elements (buttons, links, form inputs) **must** have a clearly visible focus outline. A simple, clean ring in the secondary accent color is preferred. Do not use `outline: none;` without providing a highly visible alternative.
+*   **Image Alt Text:**
+    *   The decorative images in the frame are purely aesthetic and should have empty alt tags (`alt=""`) to be ignored by screen readers.
+    *   Any functional images (e.g., textbook images displayed within the outline) must have descriptive alt text.
+

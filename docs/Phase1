@@ -1,0 +1,28 @@
+
+### Phase 1: Core Upload & Backend Foundation
+
+**Goal:** To build the initial user-facing feature: uploading a file. This phase connects the frontend to the backend by successfully uploading a file to GCS and triggering a placeholder background job.
+
+**Feature: User File Upload**
+
+**Checklist:**
+
+*   `[Frontend]` Design and build the main layout component in Next.js, establishing the central content pane.
+*   `[Frontend]` Create the `FileUploader` React component, including the UI for the drag-and-drop zone and file input.
+*   `[Frontend]` Implement client-side logic to handle file selection and display the selected file's name.
+*   `[Frontend]` Create a tRPC mutation `requestUploadUrl` that takes a filename as input.
+*   `[Frontend]` Implement the `onClick` handler for the "Process Text" button. This handler will:
+    1.  Call the `requestUploadUrl` mutation to get a signed URL from the backend.
+    2.  Use `axios` or `fetch` to perform a `PUT` request, sending the file directly to the returned signed URL.
+    3.  Implement progress tracking for the GCS upload.
+*   `[Frontend]` Create a second tRPC mutation `startProcessingJob` that takes the GCS filename as input.
+*   `[Frontend]` After the GCS upload is successful, call the `startProcessingJob` mutation to notify the backend.
+*   `[Backend]` Configure the GCS bucket with the correct CORS policy to allow `PUT` requests from the web application's domain.
+*   `[Backend]` Implement the tRPC endpoint for `requestUploadUrl` in the Next.js backend, which uses the Google Cloud SDK to generate a v4 signed URL.
+*   `[Backend]` Set up the Prisma/Drizzle schema for a `Job` table in the PostgreSQL database. It should include fields like `id`, `filename`, `status` (`QUEUED`, `PROCESSING`, `COMPLETE`), `createdAt`, `updatedAt`.
+*   `[Backend]` Configure the Celery app in the Python worker to connect to the Redis broker.
+*   `[Backend]` Create a placeholder Celery task named `process_textbook(filename: str)`. For now, this task can simply log the filename and sleep for 30 seconds to simulate work.
+*   `[Backend]` Implement the tRPC endpoint for `startProcessingJob`. This endpoint will:
+    1.  Create a new record in the `Job` table with the status `QUEUED`.
+    2.  Call `.delay()` on the `process_textbook` Celery task, passing the filename.
+

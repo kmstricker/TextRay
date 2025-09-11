@@ -1,0 +1,18 @@
+
+### Phase 6: UI Theming and Final Polish
+
+**Goal:** To apply the final visual theme and polish the user experience, transforming the functional application into a visually striking and cohesive product.
+
+**Feature: Theming, Styling, and Polish**
+
+**Checklist:**
+
+*   `[Frontend]` Create the static background image asset featuring the overprint animal/skeletal illustrations.
+*   `[Frontend]` Implement the "Static Frame" layout in the main `layout.tsx` file, applying the background image and creating the central content pane with the neutral background color.
+*   `[Frontend]` Integrate the full color palette into the Tailwind CSS configuration (`tailwind.config.ts`).
+*   `[Frontend]` Integrate the `League Spartan` and `Inter` fonts from Google Fonts.
+*   `[Frontend]` Apply the defined typography scale to all text elements (headings, body copy, labels).
+*   `[Frontend]` Refactor all UI components (Buttons, Inputs, etc.) to match the final theme rules.
+*   `[Frontend]` Implement the subtle `framer-motion` animations for component fade-ins and hover effects.
+*   `[Frontend]` Conduct a final review of the entire application on different screen sizes (desktop, tablet, mobile) and ensure the responsive design is flawless.
+*   `[Frontend]` Perform a thorough accessibility audit: check all color contrasts, ensure all interactive elements have visible focus states, and verify alt tags.

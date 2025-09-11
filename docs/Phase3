@@ -1,0 +1,24 @@
+
+### Phase 3: AI Analysis and Vectorization
+
+**Goal:** To process the generated Markdown file, using Gemini to structure the content and Pinecone to store it for semantic retrieval.
+
+**Feature: AI Content Structuring & Indexing**
+
+**Checklist:**
+
+*   `[Frontend]` Update the status polling UI to display the new processing steps: "Step 2/3: Analyzing with AI..." and "Step 3/3: Vectorizing Content...".
+*   `[Backend]` Add a new field to the `Job` table in PostgreSQL, `outlineStructureJson`, which will be a `JSONB` type.
+*   `[Backend]` Create a new module `services/gemini_client.py` in the worker.
+*   `[Backend]` Develop a robust prompt for Gemini 1.5 Flash. The prompt should instruct the model to read the Markdown and return a structured JSON object representing the outline (organ systems, diseases, modalities, characteristics).
+*   `[Backend]` In the Celery task, after Markdown generation, add a step to update the job status to `PROCESSING:ANALYZING`.
+*   `[Backend]` Add logic to read the Markdown file's content from GCS.
+*   `[Backend]` Call the Gemini client with the content and the prompt. Parse the JSON response.
+*   `[Backend]` Store the structured JSON outline from Gemini in the `outlineStructureJson` field of the job's record in PostgreSQL.
+*   `[Backend]` Create a new module `services/pinecone_client.py` and configure it to connect to your Pinecone index.
+*   `[Backend]` Add a step to update the job status to `PROCESSING:VECTORIZING`.
+*   `[Backend]` Write logic to "chunk" the text based on the structure returned by Gemini (e.g., one chunk per disease characteristic).
+*   `[Backend]` Use an embedding model (e.g., Gemini's embedding model) to convert each text chunk into a vector.
+*   `[Backend]` Upsert the vectors into Pinecone, ensuring each vector includes rich metadata (e.g., `jobId`, `diseaseName`, `modality`).
+*   `[Backend]` Once vectorization is complete, update the final job status in PostgreSQL to `COMPLETE`.
+

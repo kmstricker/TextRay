@@ -1,0 +1,28 @@
+
+### Phase 0: Project Setup & Environment Configuration
+
+**Goal:** To establish the complete development environment, project structure, and cloud service foundations. This phase involves no feature development but is critical for a smooth workflow.
+
+**Checklist:**
+
+*   `[DevOps]` Initialize a monorepo structure using `pnpm workspaces`.
+*   `[DevOps]` Initialize a Git repository and create a `.gitignore` file that excludes `node_modules`, `.env*`, and Python virtual environments.
+*   `[DevOps]` Set up code quality tools in the root `package.json`:
+    *   Install and configure ESLint and Prettier for the entire workspace.
+    *   Install and configure `black` and `isort` for the Python worker.
+*   `[Frontend]` Inside the `packages/web` directory, scaffold the Next.js application using `create-t3-app` with the following options: TypeScript, tRPC, Tailwind CSS, Prisma (or Drizzle), and NextAuth (for Google Provider).
+*   `[Frontend]` Install additional frontend dependencies: `axios` (for GCS upload), `framer-motion` (for animations).
+*   `[Frontend]` Create the `.env.local` file and add placeholders for all required environment variables (database URL, Google credentials, etc.).
+*   `[Backend]` Inside the `packages/worker` directory, set up a Python project using `Poetry` or a standard `venv`.
+*   `[Backend]` Install backend dependencies: `celery`, `redis`, `fastapi`, `uvicorn`, `google-cloud-storage`, `google-generativeai`, `pinecone-client`, `marker-pdf`, `python-dotenv`.
+*   `[Backend]` Create a `Dockerfile` for the worker that includes steps for installing Python dependencies, NVIDIA drivers, and the CUDA toolkit.
+*   `[Backend]` Create the `.env` file in the worker directory with placeholders for all required secrets.
+*   `[Cloud]` Create a new Google Cloud Project.
+*   `[Cloud]` Enable the following APIs: Google Cloud Storage, Google Compute Engine, Google Secret Manager, Gemini API, Google Slides API.
+*   `[Cloud]` Create a new Google Cloud Storage (GCS) bucket for PDF uploads.
+*   `[Cloud]` Create service accounts and generate JSON keys for the Next.js backend and the GCE worker.
+*   `[Cloud]` Create a new serverless PostgreSQL database (e.g., Neon).
+*   `[Cloud]` Create a new serverless Redis instance (e.g., Upstash).
+*   `[Cloud]` Create a new Pinecone project and get the API key.
+*   `[Cloud]` Set up a new project on Vercel and link it to the Git repository.
+

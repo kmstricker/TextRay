@@ -1,0 +1,89 @@
+
+## Product Requirements Document: TextRay
+
+**Version:** 1.0
+**Date:** September 11, 2025
+**Author:** (Your Name)
+
+### 1. Introduction & Vision
+
+**TextRay** is a specialized, single-user web application designed to serve as an intelligent assistant for veterinary radiology studies. Its core purpose is to transform dense, monolithic veterinary radiology textbooks into structured, digestible, and actionable study guide outlines.
+
+The name **TextRay** reflects the application's function: to use AI to "see through" the text, revealing its underlying structure and key diagnostic information, much like an X-ray reveals anatomical structures. This tool is built for personal efficiency and deep learning, not for collaboration or scalability.
+
+### 2. The Problem
+
+Veterinary radiology textbooks are information-dense and can exceed thousands of pages. Manually creating comprehensive study guides from these massive PDFs is an extremely time-consuming and inefficient process. The student or professional must read through lengthy prose to extract critical diagnostic criteria, associate them with the correct diseases and imaging modalities, and organize this information logically. This manual effort detracts from the primary goal of studying and internalizing the material.
+
+### 3. User Profile
+
+The sole user of this application is a veterinary professional or student with the following characteristics:
+*   **Goal:** To create high-quality study materials from their existing digital textbooks to prepare for board exams or for clinical reference.
+*   **Needs:** Efficiency, accuracy, and a clear organization of complex information. They need to quickly find imaging characteristics for specific diseases across different modalities (X-ray, CT, MRI, Ultrasound).
+*   **Technical Proficiency:** Comfortable using modern web applications but is not a software developer. Expects a simple, intuitive user interface.
+
+### 4. Features & Functionality
+
+#### 4.1. Landing Page & File Upload
+*   **UI:** A minimalistic, professional, and clean single-page application. The design will prioritize readability with a simple color palette and bold accent colors.
+*   **Authentication:** No user authentication or login is required.
+*   **Upload Mechanism:** A prominent upload area will be the central focus of the page. The user can either drag and drop a PDF file into this area or click to browse their local file explorer.
+*   **Post-Selection:** Once a file is selected, its name will be displayed on the page with a single button: "Process Text."
+
+#### 4.2. Asynchronous Processing & User Feedback
+This is the core, long-running workflow of the application. The user interface must provide clear, real-time feedback throughout this process.
+
+1.  **Direct-to-Cloud Upload:** Upon clicking "Process Text," the application will upload the selected PDF directly to a secure Google Cloud Storage bucket. An initial progress bar will show the file upload progress.
+2.  **Backend Job Initiation:** Once the upload is complete, a background processing job will be initiated via a Celery task queue.
+3.  **Real-Time Status Updates:** The UI will transition to a detailed progress view for the backend job, displaying the current stage and a textual description. The stages are:
+    *   **Queued:** "Your textbook is in the queue and will be processed shortly."
+    *   **Converting PDF to Markdown:** "Step 1/3: Converting PDF to a text-friendly format..."
+    *   **Analyzing with AI:** "Step 2/3: Reading and structuring the content with AI..."
+    *   **Vectorizing Content:** "Step 3/3: Indexing the text for outline generation..."
+    *   **Processing Complete:** "Analysis complete!"
+
+#### 4.3. Post-Processing Summary
+*   **Infographic Display:** Once the background job is finished, a summary infographic will be displayed. This will provide a high-level overview of the processed textbook, including:
+    *   Number of Pages Read
+    *   Number of Organ Systems Identified
+    *   Number of Diseases Cataloged
+*   **Generate Outline Button:** A button labeled "Generate Outline" will appear next to the summary.
+
+#### 4.4. Outline Generation & Interaction
+*   **Outline Creation:** Upon clicking "Generate Outline," the application will query the vectorized data in Pinecone to construct the study guide. A brief loading indicator will be shown.
+*   **Collapsible Nested View:** The outline will be presented in a clean, interactive, nested structure:
+    *   **Level 1 (Collapsible):** Organ System (e.g., Thorax, Abdomen, Musculoskeletal)
+    *   **Level 2 (Collapsible):** Disease (e.g., Canine Distemper, Feline Asthma)
+        *   **Associated Breeds/Species:** Listed directly under the disease name.
+        *   **Associated Images:** Any images from the textbook relevant to this disease will be displayed directly within this section.
+    *   **Level 3 (Collapsible):** Imaging Modality (e.g., Radiography, Computed Tomography)
+    *   **Level 4 (Static):** Key Imaging Characteristics (Presented as a bulleted list).
+*   **User Selection:** The user will be able to select or deselect any section (from entire organ systems down to individual diseases) via checkboxes to customize the final export.
+
+#### 4.5. Export Functionality
+*   **Export Options:** Two clearly labeled buttons will be present below the outline: "Export as PDF" and "Export as Google Slides."
+*   **PDF Export:** Generates a clean, well-formatted PDF document reflecting the user's selected outline sections. The generation will be handled server-side by Puppeteer to ensure high fidelity.
+*   **Google Slides Export:** Generates a new Google Slides presentation. Each major disease will get its own slide, with the title being the disease name and the slide content containing the modalities and imaging characteristics. The generation will be handled by the Google Slides API.
+*   **Output Delivery:** The generated file (PDF or link to Google Slides) will open in a new browser tab.
+
+### 5. Technical Architecture Overview
+*   **Core Principle:** A decoupled, asynchronous architecture using a task queue. The user-facing **Next.js (T3 Stack)** application is lightweight and hosted on **Vercel**. It communicates with a separate, powerful backend.
+*   **Backend Processing:** The heavy lifting is performed by a **Python/Celery** worker running on a **Google Compute Engine Spot VM**. This strategy dramatically reduces cost while leveraging a powerful **NVIDIA T4 GPU** for acceleration.
+*   **AI & Data Pipeline:**
+    *   PDFs are converted to Markdown using **`marker-pdf`**.
+    *   The Markdown is analyzed and structured by **Google's Gemini 1.5 Flash API**, chosen for its large context window and cost-efficiency.
+    *   The structured data is vectorized and stored in **Pinecone** for efficient retrieval.
+
+### 6. Success Metrics
+As a single-user tool, success is measured by functionality and quality:
+*   **Task Completion Rate:** The application can successfully process a PDF of up to 700 MB from upload to final export without critical errors.
+*   **Output Quality:** The generated outline is accurate, logically structured, and contains the correct diagnostic information as presented in the source text.
+*   **Performance:** The end-to-end processing time for a large textbook is reasonable (e.g., under 2 hours).
+*   **Export Fidelity:** The exported PDF and Google Slides are well-formatted and accurately reflect the user's selections from the outline.
+
+### 7. Out of Scope (For This Version)
+*   User authentication and multi-user support.
+*   Processing multiple textbooks simultaneously (jobs are processed sequentially).
+*   Support for any file format other than PDF.
+*   The ability to edit the text or structure of the generated outline.
+*   Saving and managing previously generated outlines.

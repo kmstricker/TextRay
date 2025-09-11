@@ -1,0 +1,109 @@
+
+# Technical Stack Specification: TextRay
+
+## 1. Overview & Architecture Philosophy
+
+This document outlines the complete technical stack for the study guide generation application. The core architecture is a **decoupled, asynchronous system**. This design separates the lightweight, user-facing web application from the resource-intensive backend processing. This ensures the user experience is fast and responsive, while the heavy lifting is handled efficiently and cost-effectively in the background by a specialized worker.
+
+The workflow is managed by a task queue, allowing long-running jobs (which can take an hour or more) to execute independently without blocking the user interface or timing out. The primary cost-saving strategies employed are the use of a discounted **Spot VM** for GPU processing, a cost-effective GPU model, and a price-optimized AI model.
+
+## 2. Frontend & User Interface Layer
+
+This layer is responsible for everything the user sees and interacts with, including the initial file upload and displaying the final results.
+
+| Component | Technology | Role & Justification |
+| :--- | :--- | :--- |
+| **Framework** | **Next.js (T3 Stack)** | **Role:** The foundation of the web application. **Justification:** Provides a robust, full-stack React framework that handles both the user interface (UI) and the API routes needed to communicate with the backend. Its hybrid static/server rendering ensures a fast initial page load. |
+| **Language** | **TypeScript** | **Role:** The primary programming language for the frontend. **Justification:** Enforces type safety across the entire application, drastically reducing common bugs and making the code easier to maintain and refactor—a significant advantage for a solo developer. |
+| **API Layer** | **tRPC** | **Role:** Manages communication between the Next.js frontend and its backend API routes. **Justification:** Provides end-to-end type safety from the server to the client. This eliminates the need for manual API definition and validation, making development faster and more reliable. |
+| **Styling** | **Tailwind CSS** | **Role:** The CSS framework for styling the application. **Justification:** A utility-first framework that allows for rapid development of a clean, professional, and minimalistic UI without writing custom CSS. |
+| **Metadata Database**| **PostgreSQL (via Neon)** | **Role:** Stores job metadata (e.g., job ID, status, progress, filename, timestamps). **Justification:** A rock-solid relational database. Using a serverless provider like Neon is extremely cost-effective, with a generous free tier that is perfect for this application's needs. |
+| **Hosting** | **Vercel** | **Role:** The platform for deploying and hosting the Next.js application. **Justification:** Offers seamless, zero-configuration deployment directly from a Git repository. Its tight integration with Next.js and a robust free tier make it the ideal choice. |
+
+## 3. Backend Processing Layer (The Worker)
+
+This layer is completely separate from the frontend and is responsible for all the heavy lifting. It is built around a task queue to manage long-running jobs.
+
+| Component | Technology | Role & Justification |
+| :--- | :--- | :--- |
+| **Language** | **Python** | **Role:** The programming language for the worker. **Justification:** The undisputed standard for AI, machine learning, and data science. It provides access to the essential, high-performance libraries (`marker-pdf`, `google-generativeai`, etc.) that are critical to the project. |
+| **Framework** | **FastAPI** | **Role:** Provides a minimal API for the worker (e.g., for health checks). **Justification:** An incredibly fast, modern Python web framework. While not strictly necessary for a Celery worker, it's good practice for organizing the worker's services. |
+| **Task Queue** | **Celery** | **Role:** The core of the backend. It manages the queue of PDF processing jobs. **Justification:** The industry-standard distributed task queue for Python. It provides the robust framework for running our time-consuming `marker-pdf` and AI analysis tasks in the background reliably. |
+| **Broker** | **Redis (via Upstash)** | **Role:** The message broker that holds the list of tasks for Celery. **Justification:** A fast, in-memory data store that Celery uses to pass messages between the web application (the "producer") and the worker (the "consumer"). A managed service like Upstash offers a free tier that is more than sufficient. |
+| **File Storage** | **Google Cloud Storage (GCS)** | **Role:** The repository for the large, user-uploaded PDF files. **Justification:** Provides a highly scalable and durable solution for object storage. The direct-to-cloud upload mechanism from the browser is a key architectural component, offloading bandwidth from our server. |
+
+## 4. GPU Worker Infrastructure: Google Compute Engine (GCE)
+
+This is the most critical and cost-intensive part of the stack. The following is a detailed specification for the virtual machine that will run the Celery worker.
+
+**Instance Template Configuration:**
+
+| Parameter | Specification | Rationale |
+| :--- | :--- | :--- |
+| **Instance Name** | `celery-gpu-worker-spot-template` | A descriptive name for the instance template. |
+| **Region / Zone** | `us-central1` (or any region with T4s) | Choose a region with NVIDIA T4 availability and that is geographically close to you to reduce latency. |
+| **Machine Series** | `N1` | A general-purpose series that is cost-effective and supports T4 GPUs. |
+| **Machine Type** | `n1-standard-4` (4 vCPU, 15 GB RAM) | A balanced configuration providing enough CPU cores and memory for `marker-pdf` without being excessive. |
+| **GPU Configuration** | **1 x NVIDIA T4** | **Cost-Saving Measure #1.** The T4 is a highly cost-effective GPU for inference. It has 16 GB of VRAM, sufficient for `marker-pdf`, at a much lower hourly rate than an A10G or L4. |
+| **VM Provisioning Model**| **Spot** | **Cost-Saving Measure #2 (HIGH IMPACT).** This will reduce the VM's hourly cost by 60-90%. The application's asynchronous design is fault-tolerant, making it a perfect candidate for preemptible Spot VMs. |
+| **Boot Disk** | **Image:** `Debian 11` (or Ubuntu 22.04) <br> **Type:** `Balanced Persistent Disk` <br> **Size:** `50 GB` | A standard Linux OS. The SSD-based disk provides fast I/O needed for downloading the large PDF and running the conversion. 50 GB provides ample space. |
+| **Service Account** | Use the default Compute Engine service account. |
+| **Access Scopes** | **`Allow full access to all Cloud APIs`** or specify `Cloud Storage: Read/Write`. | **CRITICAL.** The VM *must* have permission to download files from Google Cloud Storage. Starting with full access is easier for development; scope it down for production. |
+| **Startup Script** | See below. | This script automates the setup of a new VM instance, making it fully operational on boot. |
+
+#### **GCE Startup Script (`startup-script.sh`)**
+This script should be included in the instance template to run on every boot, making the VM ephemeral and self-configuring.
+```bash
+#!/bin/bash
+echo "Starting startup script..."
+
+# Install NVIDIA Drivers
+# (Consult the latest Google Cloud documentation for the most up-to-date method)
+# This is a representative example.
+sudo apt-get update
+sudo apt-get install -y build-essential
+# ... commands to detect and install the correct NVIDIA driver ...
+# ... commands to install CUDA toolkit ...
+
+# Install Docker
+sudo apt-get install -y docker.io
+sudo systemctl start docker
+sudo systemctl enable docker
+
+# Authenticate Docker with Google Artifact Registry (if using)
+# gcloud auth configure-docker ...
+
+# Pull the latest Celery worker Docker image
+# Replace with your image path in Google Artifact Registry or Docker Hub
+docker pull gcr.io/your-gcp-project/vet-radiology-worker:latest
+
+# Run the Celery worker container
+# Pass necessary environment variables (e.g., broker URL, API keys) via a .env file
+# or directly from GCP Secret Manager.
+docker run --gpus all \
+  -d --restart=always \
+  -e GOOGLE_APPLICATION_CREDENTIALS=/app/gcp-credentials.json \
+  -e REDIS_URL=${REDIS_URL} \
+  -e PINECONE_API_KEY=${PINECONE_API_KEY} \
+  -e GEMINI_API_KEY=${GEMINI_API_KEY} \
+  gcr.io/your-gcp-project/vet-radiology-worker:latest
+```
+
+## 5. Data Processing & AI Pipeline
+
+This describes the sequence of operations performed by the Celery worker for each job.
+
+| Component | Technology | Role & Justification |
+| :--- | :--- | :--- |
+| **PDF Conversion** | **Marker (`marker-pdf`)** | **Role:** Converts the raw PDF into a high-quality, LLM-friendly Markdown file. **Justification:** State-of-the-art for preserving the semantic structure of complex technical documents, including tables and reading order. The quality of this step directly determines the quality of the final outline. |
+| **AI Analysis** | **Google Gemini 1.5 Flash** | **Role:** Reads the generated Markdown and performs the core analysis: identifying organ systems, diseases, imaging characteristics, and then structuring this information into an outline format. **Justification:** **Cost-Saving Measure #3.** Provides the same massive 1 million token context window as Gemini 1.5 Pro but at a significantly lower price point and higher speed, making it ideal for analyzing large chapters of the textbook. |
+| **Vector Database**| **Pinecone** | **Role:** Stores the vectorized chunks of the textbook. **Justification:** A fully managed and highly performant vector database. Its role is to enable semantic search and retrieval of information when constructing the final outline, ensuring related concepts are grouped together. The free tier is sufficient to get started. |
+
+## 6. Exporting & Output Layer
+
+These technologies are used to generate the final, downloadable study guide formats.
+
+| Component | Technology | Role & Justification |
+| :--- | :--- | :--- |
+| **PDF Generation**| **Puppeteer** | **Role:** Creates the final, polished PDF export from the generated outline. **Justification:** It runs a headless instance of the Chrome browser on the server, allowing it to "print to PDF" a web page. This results in a pixel-perfect PDF that exactly matches the on-screen HTML and CSS, preserving all styling. |
+| **Slides Generation**| **Google Slides API** | **Role:** Programmatically creates a Google Slides presentation from the outline content. **Justification:** The official and most powerful method for generating slides. It provides full control over creating new slides, inserting text, adding images, and applying basic formatting. |

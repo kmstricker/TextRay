@@ -1,0 +1,28 @@
+
+### Phase 5: Export Functionality
+
+**Goal:** To build the final user-facing features, allowing the user to export their customized outline as either a PDF or a Google Slides presentation.
+
+**Feature: PDF & Google Slides Export**
+
+**Checklist:**
+
+*   `[Frontend]` Create the "Export as PDF" and "Export as Google Slides" buttons below the outline view.
+*   `[Frontend]` For Google Slides, implement the client-side Google OAuth 2.0 flow using the NextAuth library to get the user's permission and an access token.
+*   `[Frontend]` Create a tRPC mutation `generatePdfExport(jobId, selectedSections)`.
+*   `[Frontend]` Create a tRPC mutation `generateSlidesExport(jobId, selectedSections, oauthToken)`.
+*   `[Frontend]` When the corresponding button is clicked, call the appropriate mutation, passing the necessary data.
+*   `[Backend]` Install Puppeteer and the Google Slides API client library in the Next.js backend environment.
+*   `[Backend]` Implement the `generatePdfExport` tRPC endpoint. This will:
+    1.  Fetch the full outline JSON from the database.
+    2.  Filter the data based on the `selectedSections` from the user.
+    3.  Generate a clean HTML document from this data.
+    4.  Launch a Puppeteer instance, load the HTML, and generate a PDF buffer.
+    5.  Upload the PDF to a GCS "exports" bucket and return a public, temporary URL to the frontend.
+*   `[Backend]` Implement the `generateSlidesExport` tRPC endpoint. This will:
+    1.  Initialize the Google Slides API client with the user's OAuth token.
+    2.  Fetch and filter the outline data.
+    3.  Programmatically create a new presentation.
+    4.  Loop through the data, creating new slides for each disease and populating them with the relevant text and images.
+    5.  Return the URL of the newly created Google Slides presentation to the frontend.
+

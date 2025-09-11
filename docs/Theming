@@ -1,0 +1,64 @@
+
+
+Theme Rules for TextRay
+
+This document establishes the foundational theme elements—colors, typography, and animations—to be used in the construction of all UI components.
+
+### 1. Color Palette
+
+The palette is divided into three categories: vibrant primary colors for the artistic frame, high-contrast neutrals for the UI, and functional accents for status indicators.
+
+#### Primary Palette (For Decorative Frame & Accents)
+*   **`theme-pink`**: `#D90368` (A vibrant, bold fuchsia)
+*   **`theme-cyan`**: `#00A9A5` (A strong, clear cyan/teal)
+*   **`theme-green`**: `#89FC00` (An electric, vibrant green - *use sparingly as an alternative accent*)
+*   **Overprint Mix**: `#7d023b` (The dark, multiplied color created when pink and cyan overlap. Can be used for strong accents.)
+
+#### Neutral Palette (For UI Content)
+*   **`background-main`**: `#F7F7F7` (A very light, slightly textured off-white for the central pane)
+*   **`text-primary`**: `#222222` (A near-black for body copy for maximum readability)
+*   **`text-secondary`**: `#555555` (A dark gray for labels and less important text)
+*   **`border-light`**: `#DDDDDD` (A light gray for borders and dividers)
+
+#### Status Palette
+*   **`status-success`**: `#28A745` (A standard success green)
+*   **`status-error`**: `#DC3545` (A standard error red)
+
+### 2. Typography
+
+The typography is designed to balance the bold, "stamped" aesthetic for titles with high readability for all other text.
+
+#### Typefaces
+*   **Heading Typeface:** **League Spartan**
+    *   **Source:** Google Fonts
+    *   **Why:** A bold, geometric sans-serif with a strong, clean presence that feels modern yet can evoke a "stamped" look when used in uppercase at heavy weights.
+*   **Body Typeface:** **Inter**
+    *   **Source:** Google Fonts
+    *   **Why:** An exceptionally readable sans-serif font designed specifically for computer screens. It offers a wide range of weights for creating a clear visual hierarchy.
+
+#### Typographic Scale
+*   **H1 (Page Title):** `League Spartan`, Uppercase, Bold (700), `48px`
+*   **H2 (Section Header):** `League Spartan`, Uppercase, Bold (700), `32px`
+*   **H3 (Component Header):** `Inter`, Semibold (600), `24px`
+*   **Body Text:** `Inter`, Regular (400), `16px`
+*   **Labels / Small Text:** `Inter`, Regular (400), `14px`
+
+### 3. Animations & Transitions
+
+Animations should be subtle and quick to keep the interface feeling professional and responsive.
+
+*   **Standard Transition:** Apply a standard transition to all interactive elements to smooth out state changes.
+    *   **CSS:** `transition: all 0.2s ease-in-out;`
+*   **Component Fade-In:** When new components appear (like the outline view), they should fade in gently.
+    *   **CSS:** Use an animation that transitions `opacity` from `0` to `1` and `transform` from `translateY(10px)` to `translateY(0px)` over `0.3s`.
+
+### 4. Output Styling
+
+*   **Exported PDF:**
+    *   **Theme:** Purely minimalistic. White background, `text-primary` for all copy.
+    *   **Accents:** Use the `theme-cyan` or `theme-pink` for heading underlines or bullet points to add a subtle touch of branding without sacrificing professionalism.
+    *   **Typography:** Use the `Inter` typeface for everything to maximize readability.
+*   **Exported Google Slides:**
+    *   **Master Slide:** Can feature a small, watermarked anatomical/skeletal graphic in one corner using the `theme-cyan` color at a low opacity.
+    *   **Title Slides:** Use `League Spartan` for the main title.
+    *   **Content Slides:** Use `Inter` for all body content. The primary accent color (`theme-pink`) can be used for text highlights or slide dividers.

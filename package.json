@@ -1,0 +1,25 @@
+{
+  "name": "textray",
+  "version": "1.0.0",
+  "description": "AI-powered veterinary radiology study guide generator",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "start": "pnpm --filter web start",
+    "lint": "pnpm --filter web lint && pnpm --filter worker lint",
+    "format": "prettier --write \"**/*.{js,ts,tsx,json,md}\" && pnpm --filter worker format",
+    "worker:dev": "pnpm --filter worker dev",
+    "worker:build": "pnpm --filter worker build"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0"
+  },
+  "packageManager": "pnpm@8.0.0"
+}
