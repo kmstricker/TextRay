@@ -1,48 +1,58 @@
-# Use NVIDIA CUDA base image for GPU support
-FROM nvidia/cuda:11.8-devel-ubuntu22.04
+# TextRay Worker Dockerfile
+# Optimized for Google Compute Engine with GPU support for marker-pdf
+
+FROM nvidia/cuda:12.1-devel-ubuntu22.04
 
 # Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive
-ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-ENV PATH="/opt/conda/bin:$PATH"
+ENV PYTHONDONTWRITEBYTECODE=1
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-dev \
+    build-essential \
+    git \
     wget \
     curl \
-    git \
-    build-essential \
-    software-properties-common \
+    poppler-utils \
+    tesseract-ocr \
+    tesseract-ocr-eng \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Miniconda for Python environment management
-RUN wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh \
-    && bash /tmp/miniconda.sh -b -p /opt/conda \
-    && rm /tmp/miniconda.sh \
-    && /opt/conda/bin/conda clean -afy
-
-# Create working directory
+# Create app directory
 WORKDIR /app
 
-# Copy requirements and install Python dependencies
+# Copy requirements first for better caching
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
 
-# Install marker-pdf with GPU support (requires specific CUDA setup)
-RUN pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+# Install Python dependencies
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Install marker-pdf with GPU support
+RUN pip3 install --no-cache-dir marker-pdf[gpu]
 
 # Copy application code
-COPY . .
+COPY src/ ./src/
+COPY main.py .
 
-# Create directory for GCP credentials
-RUN mkdir -p /app/credentials
+# Create non-root user for security
+RUN useradd -m -u 1000 textray && \
+    chown -R textray:textray /app
 
-# Set Python path
-ENV PYTHONPATH="${PYTHONPATH}:/app"
+USER textray
 
-# Expose port for FastAPI (health checks)
-EXPOSE 8000
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD python3 -c "from src.textray_worker.core.celery import celery_app; print('Worker healthy')"
 
-# Default command runs the Celery worker
-CMD ["celery", "-A", "src.textray_worker.core.celery:celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+# Default command
+CMD ["python3", "main.py"]

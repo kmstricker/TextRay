@@ -96,9 +96,15 @@ export const uploadRouter = createTRPCRouter({
           throw new Error("Failed to create job record");
         }
 
-        // TODO: In next phase, we'll integrate with Celery via Redis/HTTP API
+        // TODO: Integrate with Celery via Redis to trigger actual processing
         // For now, we'll simulate task creation
         console.log(`Created job ${job.id} for file ${input.gcsFilename}`);
+        
+        // In production, this would trigger the Celery task:
+        // await triggerCeleryTask('textray_worker.process_textbook', {
+        //   job_id: job.id,
+        //   filename: input.gcsFilename
+        // });
 
         return {
           jobId: job.id,

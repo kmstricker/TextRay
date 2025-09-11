@@ -1,15 +1,23 @@
 """File: main.py
 
 Description:
-    Entry point for the TextRay worker FastAPI application. This provides 
-    health check endpoints and basic API functionality for monitoring the 
-    Celery worker status and job progress.
+    Entry point for the TextRay worker. Can run either as a Celery worker
+    or as a FastAPI application for health checks and monitoring.
 """
 
+import os
+import sys
+import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-from src.textray_worker.core.settings import get_settings
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Import after logging setup
+from src.textray_worker.core.settings import settings
+from src.textray_worker.core.celery import celery_app
 
 app = FastAPI(
     title="TextRay Worker API",
@@ -20,7 +28,7 @@ app = FastAPI(
 # Add CORS middleware for frontend communication
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Next.js dev server
+    allow_origins=["*"],  # Allow all origins for now
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -46,22 +54,54 @@ async def health_check():
     Returns:
         dict: Health status of the worker and its dependencies
     """
-    settings = get_settings()
+    try:
+        # Test Redis connection
+        redis_healthy = True
+        try:
+            from redis import Redis
+            redis_client = Redis.from_url(settings.REDIS_URL)
+            redis_client.ping()
+        except Exception:
+            redis_healthy = False
+        
+        return {
+            "status": "healthy",
+            "redis_connected": redis_healthy,
+            "gcs_bucket": settings.GCS_BUCKET_NAME,
+            "worker_id": os.getenv("HOSTNAME", "unknown")
+        }
+    except Exception as e:
+        return {
+            "status": "unhealthy",
+            "error": str(e)
+        }
+
+def start_celery_worker():
+    """Start the Celery worker process."""
+    logger.info("Starting Celery worker...")
     
-    # Basic health check - can be expanded to check Redis, GCS, etc.
-    return {
-        "status": "healthy",
-        "redis_url": settings.redis_url is not None,
-        "environment": settings.environment
-    }
+    # Start Celery worker with appropriate configuration
+    celery_app.worker_main([
+        'worker',
+        '--loglevel=info',
+        '--concurrency=2',  # Limit concurrency for GPU usage
+        '--max-tasks-per-child=10',  # Restart workers periodically
+        '--time-limit=7200',  # 2 hour task timeout
+        '--soft-time-limit=6600',  # 1h50m soft timeout
+    ])
 
 if __name__ == "__main__":
-    import uvicorn
-    
-    settings = get_settings()
-    uvicorn.run(
-        "main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=settings.environment == "development"
-    )
+    # Check if we should run as Celery worker or FastAPI
+    if len(sys.argv) > 1 and sys.argv[1] == "worker":
+        start_celery_worker()
+    else:
+        # Run FastAPI for health checks
+        import uvicorn
+        
+        logger.info("Starting FastAPI health check server...")
+        uvicorn.run(
+            "main:app",
+            host="0.0.0.0",
+            port=8000,
+            log_level="info"
+        )
