@@ -1,122 +1,104 @@
 /**
  * @file page.tsx
- * @description Main landing page for TextRay application. Implements UI guidelines
- * with single-column layout, decorative frame, and proper typography scale.
+ * @description Main landing page for TextRay application with Neobrutalist design.
+ * Features asymmetrical layout, bold typography, and high-contrast styling.
  */
 
 import { HydrateClient } from "~/trpc/server";
 import { FileUploader } from "~/app/_components/FileUploader";
+import { BrutalCard } from "~/components/ui/BrutalCard";
 
 export default function Home() {
   return (
     <HydrateClient>
-      {/* Main container with decorative frame space */}
-      <div className="min-h-screen bg-[--color-background-main]">
-        {/* Central content pane with max-width constraint */}
-        <div className="mx-auto max-w-screen-xl px-8 py-12 md:px-16">
-          {/* Header Section */}
-          <header className="mb-16 animate-fade-in">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="rounded-lg bg-[--color-theme-pink] p-3 transition-standard btn-hover">
-                <svg
-                  className="h-8 w-8 text-white"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                  />
-                </svg>
+      <main className="min-h-screen relative">
+        {/* Header */}
+        <header className="relative z-10 p-6">
+          <BrutalCard className="inline-block p-4">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-[var(--color-outline-main)] flex items-center justify-center">
+                <span className="text-[var(--color-background-container)] text-xl font-bold">⚡</span>
               </div>
               <div>
-                <h1 className="text-h1 text-[--color-text-primary] mb-2">TextRay</h1>
-                <p className="text-lg text-[--color-text-secondary] font-medium">
-                  AI-powered veterinary radiology study guide generator
+                <h1 className="font-[var(--font-heading)] text-2xl text-[var(--color-outline-main)] uppercase">
+                  TextRay
+                </h1>
+                <p className="font-semibold text-sm text-[var(--color-outline-main)] uppercase tracking-wide">
+                  AI-Powered Radiology Study Tool
                 </p>
               </div>
             </div>
-          </header>
+          </BrutalCard>
+        </header>
 
-          {/* Hero Section */}
-          <section className="text-center mb-20 animate-fade-in">
-            <h2 className="text-h2 text-[--color-text-primary] mb-6 max-w-4xl mx-auto">
-              Transform Textbooks into Study Guides
-            </h2>
-            <p className="text-xl text-[--color-text-secondary] max-w-3xl mx-auto leading-relaxed">
-              Upload your veterinary radiology textbook and let AI create structured, 
-              interactive study materials for board exam preparation and clinical reference.
-            </p>
-          </section>
+        {/* Main Content - Asymmetrical Layout */}
+        <div className="relative z-10 px-6 py-8">
+          {/* Hero Section - Left Aligned */}
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Hero Text - Takes up 7 columns */}
+              <div className="lg:col-span-7">
+                <BrutalCard className="p-8 mb-8">
+                  <h2 className="font-[var(--font-heading)] text-4xl lg:text-6xl text-[var(--color-outline-main)] uppercase leading-tight mb-6">
+                    Transform Your Textbooks into Study Guides
+                  </h2>
+                  <p className="font-medium text-lg text-[var(--color-outline-main)] leading-relaxed">
+                    Upload your veterinary radiology textbook and let AI create structured, 
+                    interactive study materials for board exam preparation.
+                  </p>
+                </BrutalCard>
 
-          {/* File Upload Section */}
-          <section className="mb-20 animate-fade-in">
-            <FileUploader />
-          </section>
+                {/* Features Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <BrutalCard className="p-6 text-center">
+                    <div className="w-16 h-16 bg-[var(--color-outline-main)] mx-auto mb-4 flex items-center justify-center">
+                      <span className="text-2xl">📄</span>
+                    </div>
+                    <h3 className="font-semibold text-[var(--color-outline-main)] uppercase tracking-wide mb-2">
+                      Easy Upload
+                    </h3>
+                    <p className="text-sm text-[var(--color-outline-main)] font-medium">
+                      Drag and drop your PDF textbook to get started
+                    </p>
+                  </BrutalCard>
 
-          {/* Features Section */}
-          <section className="animate-fade-in">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-              <div className="text-center group">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[--color-theme-cyan] mb-6 transition-standard btn-hover group-hover:scale-110">
-                  <svg 
-                    className="h-8 w-8 text-white" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                  </svg>
+                  <BrutalCard className="p-6 text-center">
+                    <div className="w-16 h-16 bg-[var(--color-outline-main)] mx-auto mb-4 flex items-center justify-center">
+                      <span className="text-2xl">🧠</span>
+                    </div>
+                    <h3 className="font-semibold text-[var(--color-outline-main)] uppercase tracking-wide mb-2">
+                      AI Analysis
+                    </h3>
+                    <p className="text-sm text-[var(--color-outline-main)] font-medium">
+                      Advanced AI extracts key concepts and imaging characteristics
+                    </p>
+                  </BrutalCard>
+
+                  <BrutalCard className="p-6 text-center">
+                    <div className="w-16 h-16 bg-[var(--color-outline-main)] mx-auto mb-4 flex items-center justify-center">
+                      <span className="text-2xl">📊</span>
+                    </div>
+                    <h3 className="font-semibold text-[var(--color-outline-main)] uppercase tracking-wide mb-2">
+                      Export Options
+                    </h3>
+                    <p className="text-sm text-[var(--color-outline-main)] font-medium">
+                      Generate clean PDFs or Google Slides presentations
+                    </p>
+                  </BrutalCard>
                 </div>
-                <h3 className="text-h3 text-[--color-text-primary] mb-3">Easy Upload</h3>
-                <p className="text-[--color-text-secondary] leading-relaxed">
-                  Simply drag and drop your PDF textbook to get started with intelligent processing
-                </p>
               </div>
-              
-              <div className="text-center group">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[--color-theme-pink] mb-6 transition-standard btn-hover group-hover:scale-110">
-                  <svg 
-                    className="h-8 w-8 text-white" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                  </svg>
-                </div>
-                <h3 className="text-h3 text-[--color-text-primary] mb-3">AI Analysis</h3>
-                <p className="text-[--color-text-secondary] leading-relaxed">
-                  Advanced AI extracts key diagnostic criteria and imaging characteristics
-                </p>
-              </div>
-              
-              <div className="text-center group">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[--color-overprint-mix] mb-6 transition-standard btn-hover group-hover:scale-110">
-                  <svg 
-                    className="h-8 w-8 text-white" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                  </svg>
-                </div>
-                <h3 className="text-h3 text-[--color-text-primary] mb-3">Export Options</h3>
-                <p className="text-[--color-text-secondary] leading-relaxed">
-                  Generate professional PDFs or Google Slides presentations
-                </p>
+
+              {/* File Upload - Takes up 5 columns */}
+              <div className="lg:col-span-5">
+                <FileUploader />
               </div>
             </div>
-          </section>
+          </div>
         </div>
-      </div>
+
+        {/* Additional decorative shape */}
+        <div className="fixed bottom-10 left-10 w-32 h-32 bg-[var(--color-accent-primary)] opacity-20 rotate-45 pointer-events-none z-0"></div>
+      </main>
     </HydrateClient>
   );
 }

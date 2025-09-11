@@ -1,45 +1,44 @@
 
 
-## Document 1: UI Rules for TextRay
+## UI Rules for TextRay (Neobrutalist Edition)
 
-This document defines the visual and interaction guidelines for building user interface components. It ensures consistency, usability, and accessibility across the application.
+This document defines the visual and interaction guidelines for building user interface components, ensuring a consistent and accessible Neobrutalist style.
 
 ### 1. Design Principles
 
-*   **Clarity First:** The primary goal of the UI is to be intuitive and readable. Functional elements must always be clear and unambiguous. Aesthetic choices should never compromise usability.
-*   **Contained Artistry:** The application's unique visual identity (the overprint effect) is intentionally contained within a non-interactive "frame." The central content area is a sanctuary of clarity and function.
-*   **Intentional Interaction:** Every interactive element must clearly afford interaction. Users should instantly know what is clickable. Hover and focus states are non-negotiable and must provide immediate visual feedback.
+*   **Bold Expression:** The UI should be unapologetically bold and expressive. We embrace asymmetry, strong shapes, and high contrast to create a memorable visual experience.
+*   **Structured Chaos:** The "raw" aesthetic is intentional and contained. While the background and layout may feel chaotic, the functional components (buttons, forms, cards) are rigidly structured and predictable to ensure usability.
+*   **Unyielding Clarity:** Readability is paramount. All functional text will be placed on solid, high-contrast backgrounds. The aesthetic must never compromise the user's ability to understand and interact with the application.
 
 ### 2. Layout Guidelines
 
-*   **Main Layout:** The application will use a single-column layout with a centrally-aligned content pane.
-    *   **Max Width:** The content pane will have a `max-width` of `1280px` to ensure comfortable line lengths on large monitors.
-    *   **Padding:** The content pane will have generous internal padding (e.g., `32px` or `64px`) to create ample white space.
-*   **The Decorative Frame:** The overprint illustrations will be applied as a background to the main `<body>` tag. They will be positioned to be visible in the margins on the left and right of the central content pane on larger screens. On smaller screens, they may be minimally visible or hidden entirely to prioritize content.
+*   **Asymmetrical Grid:** The layout will avoid a simple, centered column. Instead, components will be placed on a loose grid, often aligned to the left or right, creating dynamic negative space. For example, the file uploader might be a large card on the left, with the progress view appearing as a separate card on the right.
+*   **Layered Backgrounds:** The background will not be a single color. It will consist of a base color with abstract, irregular geometric shapes layered on top. These shapes are purely decorative and will sit behind the main content.
+*   **Content Containers:** All interactive content and text will be placed inside "cards" or containers. These containers will have:
+    *   A solid, high-contrast background color.
+    *   A thick, heavy, solid black outline (`2px` or `3px`).
+    *   A hard, black drop-shadow (e.g., a solid box offset by `4px` on the X and Y axes).
 
 ### 3. Interaction Guidelines
 
 *   **Buttons:**
-    *   **Default State:** Solid background color from the accent palette. Text is always a high-contrast neutral color (e.g., off-white).
-    *   **Hover State:** The button should slightly lift (`transform: translateY(-2px);`) and/or brighten. A subtle box-shadow can be added.
-    *   **Active State:** The button should depress (`transform: translateY(0px);`).
-    *   **Disabled State:** The button should have reduced opacity (`opacity: 0.5;`) and the cursor should be `not-allowed`.
+    *   **Default State:** Solid background color, thick black border, and a hard black drop-shadow. Text is uppercase and heavy.
+    *   **Hover State:** The drop-shadow disappears and the button lifts (`transform: translate(4px, 4px);`). The transition should be instant and snappy, not eased.
+    *   **Active State:** The button appears fully pressed, with no shadow and no transform.
 *   **File Upload Area:**
-    *   **Default State:** A large area with a dashed border and clear instructional text ("Drag & Drop PDF or Click to Browse").
-    *   **Hover State (`drag-over`):** The border should become solid and the background color should change to a soft accent color to indicate it's an active drop zone.
+    *   A large card container with a thick, dashed black border.
+    *   On `drag-over`, the background of the card should flash to a vibrant accent color.
 *   **Progress Bars:**
-    *   Should be clear and easy to read.
-    *   The track should be a light neutral color.
-    *   The fill should use a primary accent color from the palette.
+    *   The track should be a container with a thick black border and a muted background color.
+    *   The fill should be a vibrant, solid accent color with no gradient. The fill animation should be linear and direct.
 *   **Collapsible Outline:**
-    *   Use clear chevron icons (`>` for collapsed, `v` for expanded) to indicate state.
-    *   Nested items should have clear visual indentation.
+    *   The entire outline will be housed in a large card.
+    *   Each collapsible item will have a thick black bottom border, creating a stacked, ledger-like feel.
+    *   Icons (chevrons) will be stark and simple.
 
 ### 4. Accessibility (WCAG 2.1 AA)
 
-*   **Color Contrast:** All functional text (buttons, labels, body copy) must have a contrast ratio of at least **4.5:1** against its background. This rule applies exclusively to the central content pane. Use a contrast checker tool during development.
-*   **Focus States:** All interactive elements (buttons, links, form inputs) **must** have a clearly visible focus outline. A simple, clean ring in the secondary accent color is preferred. Do not use `outline: none;` without providing a highly visible alternative.
-*   **Image Alt Text:**
-    *   The decorative images in the frame are purely aesthetic and should have empty alt tags (`alt=""`) to be ignored by screen readers.
-    *   Any functional images (e.g., textbook images displayed within the outline) must have descriptive alt text.
+*   **Critical Contrast:** Despite the clashing background colors, the contrast between **text and its direct container background** is non-negotiable. It must meet or exceed the 4.5:1 ratio. For example, black text on the bright green container background.
+*   **Definitive Outlines:** The heavy black outlines on all components help clearly define the boundaries of interactive elements, which is a benefit for accessibility.
+*   **Obvious Focus States:** Focus states must be unmissable. The focused element should have a secondary, vibrant outline (e.g., in `theme-purple`) applied *outside* of the main black border.
 
