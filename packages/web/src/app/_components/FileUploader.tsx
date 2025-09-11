@@ -276,11 +276,11 @@ export function FileUploader() {
               }}
             />
             
-            <div className="flex flex-col items-center gap-6">
-              <div className="file-icon" style={{ width: '64px', height: '64px' }}>
+            <div className="upload-area-content">
+              <div className="icon-container" style={{ width: '80px', height: '80px', marginBottom: 'var(--space-8)' }}>
                 <svg 
-                  width="32"
-                  height="32"
+                  width="36"
+                  height="36"
                   fill="none" 
                   viewBox="0 0 24 24" 
                   stroke="currentColor"
@@ -291,11 +291,11 @@ export function FileUploader() {
               </div>
               
               <div className="text-center">
-                <h3 className="mb-2">Upload Your Textbook</h3>
-                <p className="mb-4">
+                <h3 style={{ marginBottom: 'var(--space-4)' }}>Upload Your Textbook</h3>
+                <p style={{ fontSize: '16px', marginBottom: 'var(--space-6)' }}>
                   Drag and drop your PDF file here, or click to browse
                 </p>
-                <p className="ui-text">
+                <p className="ui-text" style={{ color: 'var(--text-secondary)' }}>
                   Supports PDF files up to 700MB
                 </p>
               </div>
@@ -308,15 +308,15 @@ export function FileUploader() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="card"
+            className="card-large"
           >
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-8">
               {/* File Info */}
               <div className="file-info">
                 <div className="file-icon">
                   <svg 
-                    width="20"
-                    height="20"
+                    width="24"
+                    height="24"
                     fill="none" 
                     viewBox="0 0 24 24" 
                     stroke="currentColor"
@@ -335,7 +335,7 @@ export function FileUploader() {
                   <button
                     onClick={handleReset}
                     className="btn btn-secondary"
-                    style={{ padding: '8px', minWidth: 'auto', height: 'auto' }}
+                    style={{ padding: 'var(--space-2)', minWidth: 'auto', height: 'auto' }}
                   >
                     <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -370,13 +370,13 @@ export function FileUploader() {
 
               {/* Error Message */}
               {state.error && (
-                <div className="status-badge status-error p-4">
+                <div className="status-badge status-error" style={{ padding: 'var(--space-5)', width: '100%' }}>
                   <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
                   </svg>
                   <div>
-                    <div style={{ fontWeight: 500 }}>Upload Failed</div>
-                    <div className="ui-text" style={{ marginTop: '4px' }}>{state.error}</div>
+                    <div style={{ fontWeight: 600 }}>Upload Failed</div>
+                    <div className="ui-text" style={{ marginTop: 'var(--space-2)' }}>{state.error}</div>
                   </div>
                 </div>
               )}
@@ -386,9 +386,12 @@ export function FileUploader() {
                 <button
                   onClick={handleProcessText}
                   disabled={requestUploadUrl.isPending || startProcessingJob.isPending}
-                  className="btn btn-primary"
+                  className="btn btn-primary btn-large"
                   style={{ width: '100%' }}
                 >
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
                   Process Textbook
                 </button>
               )}
