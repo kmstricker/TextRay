@@ -1,12 +1,14 @@
 import { type Config } from "drizzle-kit";
+import { config } from "dotenv";
 
-import { env } from "~/env";
+// Load environment variables from .env.local
+config({ path: ".env.local" });
 
 export default {
   schema: "./src/server/db/schema.ts",
   dialect: "postgresql",
   dbCredentials: {
-    url: env.DATABASE_URL,
+    url: process.env.DATABASE_URL!,
   },
-  tablesFilter: ["web_*"],
+  tablesFilter: ["textray_*"],
 } satisfies Config;
