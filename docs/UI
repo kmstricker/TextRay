@@ -16,8 +16,8 @@ This document defines the visual and interaction guidelines for building user in
 *   **Layered Backgrounds:** The background will not be a single color. It will consist of a base color with abstract, irregular geometric shapes layered on top. These shapes are purely decorative and will sit behind the main content.
 *   **Content Containers:** All interactive content and text will be placed inside "cards" or containers. These containers will have:
     *   A solid, high-contrast background color.
-    *   A thick, heavy, solid black outline (`2px` or `3px`).
-    *   A hard, black drop-shadow (e.g., a solid box offset by `4px` on the X and Y axes).
+    *   A thick, heavy, solid black outline (`2px` or `3px`) (text-and-outline color (#1A0088)).
+    *   A hard, black drop-shadow (e.g., a solid box offset by `4px` on the X and Y axes, text-and-outline color (#1A0088)).
 
 ### 3. Interaction Guidelines
 

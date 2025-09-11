@@ -32,27 +32,27 @@ export function BrutalCard({
   const baseClasses = [
     "relative",
     "border-[3px]",
-    "border-[var(--color-outline-main)]",
-    "transition-transform",
-    "duration-100",
-    "ease-linear"
+    "border-[var(--color-text-and-outline)]",
+    "transition-all",
+    "duration-150",
+    "ease-out"
   ];
 
   const variantClasses = {
     default: [
-      "bg-[var(--color-background-container)]",
-      "shadow-[4px_4px_0px_var(--color-outline-main)]"
+      "bg-white",
+      "shadow-[4px_4px_0px_var(--color-text-and-outline)]"
     ],
     upload: [
       isDragOver 
         ? "bg-[var(--color-accent-secondary)]" 
-        : "bg-[var(--color-background-container)]",
+        : "bg-white",
       "border-dashed",
-      "shadow-[4px_4px_0px_var(--color-outline-main)]"
+      "shadow-[4px_4px_0px_var(--color-text-and-outline)]"
     ],
     progress: [
-      "bg-[var(--color-background-container)]",
-      "shadow-[4px_4px_0px_var(--color-outline-main)]"
+      "bg-white",
+      "shadow-[4px_4px_0px_var(--color-text-and-outline)]"
     ]
   };
 

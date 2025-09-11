@@ -16,14 +16,14 @@ export default function Home() {
         <header className="relative z-10 p-6">
           <BrutalCard className="inline-block p-4">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[var(--color-outline-main)] flex items-center justify-center">
-                <span className="text-[var(--color-background-container)] text-xl font-bold">⚡</span>
+              <div className="w-12 h-12 bg-[var(--color-text-and-outline)] flex items-center justify-center">
+                <span className="text-white text-xl font-bold">⚡</span>
               </div>
               <div>
-                <h1 className="font-[var(--font-heading)] text-2xl text-[var(--color-outline-main)] uppercase">
+                <h1 className="font-[var(--font-heading)] text-2xl text-[var(--color-text-and-outline)] font-extrabold">
                   TextRay
                 </h1>
-                <p className="font-semibold text-sm text-[var(--color-outline-main)] uppercase tracking-wide">
+                <p className="font-medium text-sm text-[var(--color-text-and-outline)] tracking-wide">
                   AI-Powered Radiology Study Tool
                 </p>
               </div>
@@ -39,10 +39,10 @@ export default function Home() {
               {/* Hero Text - Takes up 7 columns */}
               <div className="lg:col-span-7">
                 <BrutalCard className="p-8 mb-8">
-                  <h2 className="font-[var(--font-heading)] text-4xl lg:text-6xl text-[var(--color-outline-main)] uppercase leading-tight mb-6">
+                  <h2 className="font-[var(--font-heading)] text-4xl lg:text-5xl text-[var(--color-text-and-outline)] font-extrabold leading-tight mb-6">
                     Transform Your Textbooks into Study Guides
                   </h2>
-                  <p className="font-medium text-lg text-[var(--color-outline-main)] leading-relaxed">
+                  <p className="font-normal text-lg text-[var(--color-text-and-outline)] leading-relaxed">
                     Upload your veterinary radiology textbook and let AI create structured, 
                     interactive study materials for board exam preparation.
                   </p>
@@ -51,37 +51,37 @@ export default function Home() {
                 {/* Features Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <BrutalCard className="p-6 text-center">
-                    <div className="w-16 h-16 bg-[var(--color-outline-main)] mx-auto mb-4 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-[var(--color-text-and-outline)] mx-auto mb-4 flex items-center justify-center">
                       <span className="text-2xl">📄</span>
                     </div>
-                    <h3 className="font-semibold text-[var(--color-outline-main)] uppercase tracking-wide mb-2">
+                    <h3 className="font-[var(--font-heading)] font-bold text-[var(--color-text-and-outline)] tracking-wide mb-2">
                       Easy Upload
                     </h3>
-                    <p className="text-sm text-[var(--color-outline-main)] font-medium">
+                    <p className="text-sm text-[var(--color-text-and-outline)] font-normal">
                       Drag and drop your PDF textbook to get started
                     </p>
                   </BrutalCard>
 
                   <BrutalCard className="p-6 text-center">
-                    <div className="w-16 h-16 bg-[var(--color-outline-main)] mx-auto mb-4 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-[var(--color-text-and-outline)] mx-auto mb-4 flex items-center justify-center">
                       <span className="text-2xl">🧠</span>
                     </div>
-                    <h3 className="font-semibold text-[var(--color-outline-main)] uppercase tracking-wide mb-2">
+                    <h3 className="font-[var(--font-heading)] font-bold text-[var(--color-text-and-outline)] tracking-wide mb-2">
                       AI Analysis
                     </h3>
-                    <p className="text-sm text-[var(--color-outline-main)] font-medium">
+                    <p className="text-sm text-[var(--color-text-and-outline)] font-normal">
                       Advanced AI extracts key concepts and imaging characteristics
                     </p>
                   </BrutalCard>
 
                   <BrutalCard className="p-6 text-center">
-                    <div className="w-16 h-16 bg-[var(--color-outline-main)] mx-auto mb-4 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-[var(--color-text-and-outline)] mx-auto mb-4 flex items-center justify-center">
                       <span className="text-2xl">📊</span>
                     </div>
-                    <h3 className="font-semibold text-[var(--color-outline-main)] uppercase tracking-wide mb-2">
+                    <h3 className="font-[var(--font-heading)] font-bold text-[var(--color-text-and-outline)] tracking-wide mb-2">
                       Export Options
                     </h3>
-                    <p className="text-sm text-[var(--color-outline-main)] font-medium">
+                    <p className="text-sm text-[var(--color-text-and-outline)] font-normal">
                       Generate clean PDFs or Google Slides presentations
                     </p>
                   </BrutalCard>
@@ -96,8 +96,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Additional decorative shape */}
-        <div className="fixed bottom-10 left-10 w-32 h-32 bg-[var(--color-accent-primary)] opacity-20 rotate-45 pointer-events-none z-0"></div>
+        {/* Additional decorative shapes */}
+        <div className="fixed bottom-10 left-10 w-24 h-24 bg-[var(--color-accent-secondary)] opacity-25 rounded-full pointer-events-none z-0"></div>
+        <div className="fixed top-1/3 left-5 w-16 h-32 bg-[var(--color-text-and-outline)] opacity-10 rounded-full pointer-events-none z-0"></div>
       </main>
     </HydrateClient>
   );

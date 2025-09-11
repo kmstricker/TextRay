@@ -37,24 +37,23 @@ export function BrutalButton({
   const baseClasses = [
     "relative",
     "font-[var(--font-sans)]",
-    "font-semibold",
-    "uppercase",
+    "font-medium",
     "tracking-wide",
     "border-[3px]",
-    "border-[var(--color-outline-main)]",
-    "transition-transform",
-    "duration-100",
-    "ease-linear",
-    "shadow-[4px_4px_0px_var(--color-outline-main)]",
-    "hover:shadow-[0px_0px_0px_var(--color-outline-main)]",
+    "border-[var(--color-text-and-outline)]",
+    "transition-all",
+    "duration-150",
+    "ease-out",
+    "shadow-[4px_4px_0px_var(--color-text-and-outline)]",
+    "hover:shadow-[0px_0px_0px_var(--color-text-and-outline)]",
     "hover:translate-x-1",
     "hover:translate-y-1",
-    "active:shadow-[0px_0px_0px_var(--color-outline-main)]",
+    "active:shadow-[0px_0px_0px_var(--color-text-and-outline)]",
     "active:translate-x-1",
     "active:translate-y-1",
     "disabled:opacity-50",
     "disabled:cursor-not-allowed",
-    "disabled:hover:shadow-[4px_4px_0px_var(--color-outline-main)]",
+    "disabled:hover:shadow-[4px_4px_0px_var(--color-text-and-outline)]",
     "disabled:hover:translate-x-0",
     "disabled:hover:translate-y-0"
   ];
@@ -65,8 +64,8 @@ export function BrutalButton({
       "text-white"
     ],
     secondary: [
-      "bg-[var(--color-background-container)]",
-      "text-[var(--color-outline-main)]"
+      "bg-white",
+      "text-[var(--color-text-and-outline)]"
     ]
   };
 
