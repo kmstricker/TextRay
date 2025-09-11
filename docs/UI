@@ -1,40 +1,43 @@
 
 
-## UI Rules for TextRay (Vibrant Dark Edition)
+## UI Rules for TextRay (Notebook Edition)
 
-This document defines the visual and interaction guidelines for building user interface components based on a dark, high-contrast, and colorful theme.
+This document defines the visual and interaction guidelines for building UI components that evoke the feeling of a well-organized, hand-annotated study notebook.
 
 ### 1. Design Principles
 
-*   **Immersive Depth:** The application embraces a dark theme, using layers of deep color to create a focused and immersive environment.
-*   **Vibrant Clarity:** Readability is achieved not with dark-on-light, but with bright-on-dark. All functional text and interactive elements will use the brightest colors from the palette to ensure they are instantly legible and clear.
-*   **Intentional Contrast:** The design uses high-energy color combinations to guide the user's eye. The most important actions will always be assigned the most vibrant accent color.
+*   **Analog First:** The interface should feel tangible and familiar. Every element, from the paper background to the typography, should reinforce the notebook metaphor.
+*   **Structured Creativity:** The application uses a clear grid layout to ensure structure and usability, but the visual elements within it feel hand-drawn, highlighted, and personalized.
+*   **Functional Decoration:** The "doodles" and "highlights" are not just for show. Highlights draw attention to key headers and sections, while doodles in the margins add personality without cluttering the main content area.
 
 ### 2. Layout Guidelines
 
-*   **Layered Background:** The base background is a deep, solid color. Decorative geometric shapes (circles, semi-circles) will be layered behind the main content containers, using muted tones of the accent colors to add visual interest without distraction.
-*   **Content Containers (Cards):** All interactive content will be placed in card components. To create a subtle sense of depth on the dark background, these cards will have:
-    *   A background color that is a slightly lighter, less saturated shade of the main background.
-    *   A thin, vibrant outline using an accent color (`Lime Zest`) to clearly define its edges.
-    *   No drop shadows are needed; the color contrast and outlines will define the space.
+*   **Notebook Background:** The application background is fixed and non-interactive. It will emulate lined notebook paper.
+*   **Grid System:** All content will be organized on a standard two-dimensional grid (e.g., a 12-column CSS Grid). This provides a clean, predictable structure for placing components like the file uploader and the outline view.
+*   **Content Containers:** There are no traditional "cards" with different background colors. Content is placed directly onto the "paper." Sections are defined by:
+    *   Large, highlighted headers.
+    *   Clear spacing and alignment on the grid.
+    *   Subtle drop shadows on interactive elements like buttons to make them feel like they're sitting on top of the page.
 
 ### 3. Interaction Guidelines
 
 *   **Buttons:**
-    *   **Primary Button:** Solid `Tangerine Blaze` background. The text on the button should be `Royal Blue` for maximum contrast and thematic consistency.
-    *   **Hover State:** The button should brighten slightly and/or its outline should become more prominent.
-    *   **Active State:** The button should appear to press down with a subtle inset shadow effect.
+    *   **Style:** Appear as if drawn with a pen—a simple rectangle with a thin "ink" border and handwritten-style text.
+    *   **Hover State:** The "ink" border and text should become slightly thicker and darker, as if pressing down with a pen. A subtle lift effect (`transform`) is also appropriate.
 *   **File Upload Area:**
-    *   A large container with a vibrant, dashed outline (`Lime Zest`).
-    *   On `drag-over`, the entire container's background should pulse with the `Tangerine Blaze` color.
+    *   **Style:** A large area defined by a dashed "ink" border, with instructional text in the handwritten font.
+    *   **Hover State (`drag-over`):** The dashed border becomes solid, and a soft, low-opacity highlighter color (e.g., yellow) floods the background of the area.
 *   **Progress Bars:**
-    *   The track should be a dark, muted version of the main background.
-    *   The fill should be a solid, vibrant `Tangerine Blaze`.
+    *   **Metaphor:** A highlighter being drawn across the page.
+    *   **Implementation:** The progress bar track is a simple, empty "ink" outline. The fill is an animated highlighter swatch that looks like it's being drawn from left to right. This can be achieved with a pseudo-element (`::after`) that has a highlighter-style background and animates its `width` from 0% to 100%. A slight texture on the highlighter can enhance the effect.
 *   **Collapsible Outline:**
-    *   Each item will be separated by a thin `Lime Zest` border. The text will be the primary light text color.
+    *   Section headers (Organ System, Disease) will use the "highlighted" style.
+    *   List items will be clearly indented.
+    *   Icons for expanding/collapsing will be simple, hand-drawn-style plus/minus signs or arrows.
 
 ### 4. Accessibility (WCAG 2.1 AA)
 
-*   **Critical Contrast:** The contrast ratio between the **light text and the dark background** is the highest priority. All text must have a contrast ratio of at least **4.5:1** against its direct background color. This will be rigorously checked.
-*   **Focus States:** All interactive elements must have an unmissable focus state. A `2px` solid outline in `Tangerine Blaze` will be used to indicate focus.
+*   **High Contrast:** The "ink" colored text on the off-white paper background provides excellent, highly readable contrast.
+*   **Highlighter Use:** Highlighters are used *behind* dark text, not as a background for light text. The text itself must always have sufficient contrast with the paper background.
+*   **Focus States:** All interactive elements must have a clear focus state. A slightly thicker, darker "ink" outline around the element is the preferred method, fitting the theme perfectly.
 

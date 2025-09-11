@@ -1,7 +1,7 @@
 /**
  * @file FileUploader.tsx
- * @description Neobrutalist file upload component for TextRay. Features bold styling,
- * thick borders, and dramatic hover effects following the design system.
+ * @description Main file upload component for TextRay. Handles drag-and-drop upload,
+ * file validation, progress tracking, and job creation for PDF processing.
  */
 
 "use client";
@@ -10,9 +10,6 @@ import { useState, useCallback, type DragEvent, type ChangeEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { api } from "~/trpc/react";
-import { BrutalCard } from "~/components/ui/BrutalCard";
-import { BrutalButton } from "~/components/ui/BrutalButton";
-import { validatePDFFile, formatFileSize } from "~/lib/utils";
 
 interface UploadState {
   file: File | null;
@@ -39,10 +36,20 @@ export function FileUploader() {
   const requestUploadUrl = api.upload.requestUploadUrl.useMutation();
   const startProcessingJob = api.upload.startProcessingJob.useMutation();
 
-  // Use the utility function for validation
+  /**
+   * Validates if the selected file meets requirements.
+   */
   const validateFile = useCallback((file: File): string | null => {
-    const result = validatePDFFile(file);
-    return result.success ? null : result.error;
+    if (!file.type.includes("pdf")) {
+      return "Please select a PDF file";
+    }
+    
+    const maxSize = 700 * 1024 * 1024; // 700MB
+    if (file.size > maxSize) {
+      return "File size must be less than 700MB";
+    }
+
+    return null;
   }, []);
 
   /**
@@ -159,146 +166,148 @@ export function FileUploader() {
   }, []);
 
   return (
-    <div className="w-full">
+    <div className="w-full max-w-2xl mx-auto">
       <AnimatePresence mode="wait">
         {!state.file ? (
-          // File Upload Zone - Neobrutalist Style
+          // File Upload Zone - Notebook Style
           <motion.div
             key="upload-zone"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
+            className={`
+              relative p-12 text-center transition-all duration-200 transform -rotate-1
+              ${state.isDragOver 
+                ? "ink-border bg-[var(--color-highlighter-yellow)] mix-blend-multiply" 
+                : "ink-border-dashed hover:ink-border"
+              }
+            `}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
           >
-            <BrutalCard 
-              variant="upload" 
-              isDragOver={state.isDragOver}
-              className="relative p-12 text-center cursor-pointer"
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-              onDrop={handleDrop}
-            >
-              <input
-                type="file"
-                accept=".pdf"
-                onChange={handleFileInputChange}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              />
-              
-              <div className="space-y-6">
-                <div className="mx-auto w-20 h-20 bg-[var(--color-accent-primary)] flex items-center justify-center">
-                  <span className="text-3xl text-[var(--color-background-main)]">📄</span>
-                </div>
-                
-                <div>
-                  <h3 className="font-[var(--font-heading)] text-2xl text-[var(--color-text-primary)] font-extrabold mb-4">
-                    Upload Your Textbook
-                  </h3>
-                  <p className="font-medium text-[var(--color-text-primary)] tracking-wide mb-2">
-                    Drag and Drop Your PDF Here
-                  </p>
-                  <p className="text-sm text-[var(--color-text-secondary)] font-medium">
-                    OR CLICK TO BROWSE • MAX 700MB
-                  </p>
-                </div>
+            <input
+              type="file"
+              accept=".pdf"
+              onChange={handleFileInputChange}
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+            />
+            
+            <div className="space-y-6">
+              <div className="mx-auto w-20 h-20 ink-border-dashed flex items-center justify-center transform rotate-2">
+                <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
               </div>
-            </BrutalCard>
+              
+              <div>
+                <h3 className="text-2xl mb-4 highlighter-effect" style={{ fontFamily: 'var(--font-header)' }}>
+                  Upload Your Textbook
+                </h3>
+                <p className="text-lg mb-4 leading-relaxed" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                  Drag and drop your PDF file here, or click to browse
+                </p>
+                <p className="text-base opacity-75" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                  Supports PDF files up to 700MB
+                </p>
+              </div>
+            </div>
           </motion.div>
         ) : (
-          // File Selected/Processing View - Neobrutalist Style
+          // File Selected/Processing View - Notebook Style
           <motion.div
             key="processing-zone"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
+            className="ink-border p-8 transform rotate-1"
           >
-            <BrutalCard className="p-8">
-              <div className="space-y-6">
-                {/* File Info */}
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-[var(--color-accent-primary)] flex items-center justify-center">
-                    <span className="text-2xl text-[var(--color-background-main)]">📄</span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-[var(--font-heading)] font-bold text-[var(--color-text-primary)] tracking-wide text-lg">
-                      {state.file.name}
-                    </h3>
-                    <p className="text-[var(--color-text-secondary)] font-medium">
-                      {formatFileSize(state.file.size)}
-                    </p>
-                  </div>
-                  <button
-                    onClick={handleReset}
-                    disabled={state.isUploading}
-                    className="w-10 h-10 bg-[var(--color-text-secondary)] text-[var(--color-background-main)] font-bold text-xl hover:bg-[var(--color-accent-primary)] transition-colors duration-150 disabled:opacity-50"
-                  >
-                    ✕
-                  </button>
+            <div className="space-y-8">
+              {/* File Info */}
+              <div className="flex items-center gap-6">
+                <div className="w-16 h-16 ink-border-dashed flex items-center justify-center transform -rotate-2">
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
                 </div>
-
-                {/* Progress Bar - Dark Theme Style */}
-                {state.isUploading && (
-                  <div className="space-y-4">
-                    <div className="flex justify-between">
-                      <span className="font-medium text-[var(--color-text-primary)] tracking-wide">
-                        Uploading...
-                      </span>
-                      <span className="font-bold text-[var(--color-text-primary)]">
-                        {state.uploadProgress}%
-                      </span>
-                    </div>
-                    <div className="w-full h-6 bg-[var(--color-background-main)] border-[2px] border-[var(--color-text-secondary)]">
-                      <div 
-                        className="h-full bg-[var(--color-accent-primary)] transition-all duration-150 ease-out"
-                        style={{ width: `${state.uploadProgress}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* Error Message */}
-                {state.error && (
-                  <div className="p-4 bg-[var(--color-background-main)] border-[2px] border-[var(--color-accent-primary)]">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">⚠️</span>
-                      <span className="font-medium text-[var(--color-text-primary)] tracking-wide">
-                        {state.error}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Success Message */}
-                {state.jobId && (
-                  <div className="p-4 bg-[var(--color-accent-primary)] border-[2px] border-[var(--color-text-secondary)]">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">✅</span>
-                      <div>
-                        <span className="font-medium text-[var(--color-background-main)] tracking-wide block">
-                          Upload Successful!
-                        </span>
-                        <span className="text-[var(--color-background-main)] font-mono text-sm">
-                          Job ID: {state.jobId}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Action Button */}
-                {!state.jobId && (
-                  <BrutalButton
-                    onClick={handleProcessText}
-                    disabled={state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending}
-                    isLoading={state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending}
-                    variant="primary"
-                    size="large"
-                    className="w-full"
-                  >
-                    Process Text
-                  </BrutalButton>
-                )}
+                <div className="flex-1">
+                  <h3 className="text-xl mb-1 highlighter-effect" style={{ fontFamily: 'var(--font-header)' }}>
+                    {state.file.name}
+                  </h3>
+                  <p className="text-base" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                    {(state.file.size / (1024 * 1024)).toFixed(1)} MB
+                  </p>
+                </div>
+                <button
+                  onClick={handleReset}
+                  disabled={state.isUploading}
+                  className="hand-drawn-btn p-3 disabled:opacity-50"
+                >
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
               </div>
-            </BrutalCard>
+
+              {/* Progress Bar - Highlighter Style */}
+              {state.isUploading && (
+                <div className="space-y-4">
+                  <div className="flex justify-between text-lg" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                    <span>Uploading...</span>
+                    <span className="highlighter-effect">{state.uploadProgress}%</span>
+                  </div>
+                  <div className="progress-highlighter h-6">
+                    <div 
+                      className="progress-fill"
+                      style={{ width: `${state.uploadProgress}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Error Message - Hand-drawn style */}
+              {state.error && (
+                <div className="ink-border p-6 bg-[var(--color-highlighter-pink)] mix-blend-multiply">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-6 h-6 transform rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                    </svg>
+                    <span className="text-lg" style={{ fontFamily: 'var(--font-handwritten)' }}>
+                      {state.error}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Success Message - Hand-drawn style */}
+              {state.jobId && (
+                <div className="ink-border p-6 bg-[var(--color-highlighter-green)] mix-blend-multiply">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-6 h-6 transform -rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div style={{ fontFamily: 'var(--font-handwritten)' }}>
+                      <p className="text-lg mb-1">Upload successful!</p>
+                      <p className="text-base opacity-75">
+                        Job ID: <span className="highlighter-effect font-mono">{state.jobId}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Action Button - Hand-drawn style */}
+              {!state.jobId && (
+                <button
+                  onClick={handleProcessText}
+                  disabled={state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending}
+                  className="w-full hand-drawn-btn py-4 px-8 text-xl disabled:opacity-50"
+                  style={{ fontFamily: 'var(--font-handwritten)' }}
+                >
+                  {state.isUploading ? "Uploading..." : "Process Text"}
+                </button>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
