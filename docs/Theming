@@ -1,6 +1,6 @@
 
-## 
-Theme Rules for TextRay (Vibrant Dark Edition)
+
+## Theme Rules for TextRay (Vibrant Dark Edition)
 
 This document establishes the foundational theme elements—colors, typography, and shapes—that define the TextRay dark aesthetic.
 
@@ -39,25 +39,10 @@ The typography remains clean and modern, chosen for excellent legibility in a da
 *   **Body Text:** `Inter`, Regular (400), `17px`, Color: `text-primary`
 *   **Labels / UI Text:** `Inter`, Medium (500), `16px`, Color: `text-secondary`
 
-### 3. Background Graphics & Illustration 
+### 3. Shapes, Textures, and Animations
 
-This new section defines the artistic style and technical implementation of the background graphics.
-
-#### Art Style
-*   **Inspiration:** "Huella santuario animal."
-*   **Form:** Simple, solid silhouettes. The style is organic, hand-drawn, and blocky, avoiding perfect geometric shapes or thin lines.
-*   **Detail:** Minimal. Internal details (like eyes) should be simple dots or omitted entirely. The focus is on the overall contour and character of the animal.
-*   **Subject Matter:** A mix of stylized animals relevant to veterinary medicine (both domestic and exotic), skeletal elements (like vertebrae or skulls, in the same blocky style), and abstract natural shapes (plants, stars).
-
-#### Color Application & Implementation
-*   **Primary Graphic Color:** The vast majority of the illustrations should use `text-secondary` (`#B6CF4F`).
-*   **Secondary Graphic Color:** To add variation and depth, a small percentage (~10-15%) of the graphics can use a muted version of `accent-primary` (`#FF5E32`).
-*   **Opacity:** This is the most critical rule. The entire layer of graphics must be rendered at a very low opacity, between **10% and 15%**. This turns them into a subtle, ghost-like texture rather than a distracting pattern.
-*   **Composition:** The graphics should be arranged as a sparse, asymmetrical "mural" rather than a dense, repeating tile. They should be composed to flow around the main UI cards, filling the negative space in a pleasing way.
-*   **Technical Format:** The entire background mural should be created as a single, optimized **SVG file**. This is the ideal format because:
-    1.  It scales perfectly to any screen size without losing quality.
-    2.  It has a very small file size.
-    3.  It can be applied easily in CSS using `background-image`.
+*   **Shapes:** The background will feature large, clean geometric shapes (circles, semi-circles) from the reference image. They will use the `Tangerine Blaze` and `Lime Zest` colors at a very low opacity (`10-15%`) so they appear as subtle, ghost-like forms in the deep blue background.
+*   **Texture:** A subtle grain/noise texture will be overlaid on the entire application to add depth and a tactile, non-digital feel.
 *   **Animations:** Transitions will be quick and responsive.
     *   **CSS:** `transition: all 0.15s ease-out;`
 

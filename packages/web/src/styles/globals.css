@@ -32,33 +32,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Additional animal graphics layer for more coverage */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    url('/animal-graphics.svg'),
-    url('/animal-graphics.svg'),
-    url('/animal-graphics.svg');
-  background-size: 
-    600px 400px,
-    800px 500px,
-    500px 300px;
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-position: 
-    10% 70%,
-    90% 80%,
-    30% 10%;
-  opacity: 0.25;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Prominent animal graphics background layer */
+/* Prominent geometric background shapes with sharp Zest Green */
 body::before {
   content: '';
   position: fixed;
@@ -67,17 +41,27 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: 
-    url('/animal-graphics.svg'),
-    url('/animal-graphics.svg');
-  background-size: 
-    1400px 900px,
-    700px 450px;
-  background-repeat: no-repeat, no-repeat;
-  background-position: 
-    center center,
-    80% 20%;
-  opacity: 0.4;
+    radial-gradient(circle at 15% 25%, var(--color-text-secondary) 0%, transparent 35%),
+    radial-gradient(circle at 85% 15%, var(--color-accent-primary) 0%, transparent 30%),
+    radial-gradient(circle at 70% 85%, var(--color-text-secondary) 0%, transparent 25%);
+  background-size: 800px 800px, 600px 600px, 500px 500px;
+  background-position: 0 0, 300px 100px, 200px 400px;
+  opacity: 0.25;
   pointer-events: none;
   z-index: -2;
 }
 
+/* Additional sharp geometric shapes */
+body::after {
+  content: '';
+  position: fixed;
+  top: 10%;
+  right: -8%;
+  width: 400px;
+  height: 400px;
+  background: var(--color-text-secondary);
+  border-radius: 50%;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: -1;
+}
