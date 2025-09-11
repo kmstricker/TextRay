@@ -1,57 +1,62 @@
-## Theme Rules for TextRay (Notebook Edition)
+## Theme Rules for TextRay
 
-This document establishes the foundational theme elements—colors, typography, and graphics—that define the TextRay "Notebook" style.
+This document establishes the foundational theme elements—colors, typography, and animations—to be used in the construction of all UI components.
 
 ### 1. Color Palette
 
-The palette is divided into the foundational notebook colors and a vibrant set of highlighter accents.
+The palette is divided into three categories: vibrant primary colors for the artistic frame, high-contrast neutrals for the UI, and functional accents for status indicators.
 
-#### Notebook Palette (For Foundation & UI)
-*   **`paper-background`**: `#F8F6F1` (A warm, slightly textured off-white)
-*   **`paper-lines-blue`**: `#D6E6F2` (A light, desaturated blue for horizontal lines)
-*   **`paper-margin-red`**: `#E53E3E` (A classic red for the vertical margin line)
-*   **`ink-main`**: `#1A202C` (A dark, blue-black that mimics fountain pen ink, for all text and outlines)
+#### Primary Palette (For Decorative Frame & Accents)
+*   **`theme-pink`**: `#D90368` (A vibrant, bold fuchsia)
+*   **`theme-cyan`**: `#00A9A5` (A strong, clear cyan/teal)
+*   **`theme-green`**: `#89FC00` (An electric, vibrant green - *use sparingly as an alternative accent*)
+*   **Overprint Mix**: `#7d023b` (The dark, multiplied color created when pink and cyan overlap. Can be used for strong accents.)
 
-#### Highlighter Palette (For Accents & Headers)
-*   **`highlighter-yellow`**: `#FFF8B8`
-*   **`highlighter-pink`**: `#FFC2E2`
-*   **`highlighter-green`**: `#C2FFD9`
-*   **`highlighter-blue`**: `#B8EFFF`
-    *   **Implementation Note:** When applied in CSS, these colors should have a `mix-blend-mode: multiply;` property to create a realistic "highlight" effect over the paper lines.
+#### Neutral Palette (For UI Content)
+*   **`background-main`**: `#F7F7F7` (A very light, slightly textured off-white for the central pane)
+*   **`text-primary`**: `#222222` (A near-black for body copy for maximum readability)
+*   **`text-secondary`**: `#555555` (A dark gray for labels and less important text)
+*   **`border-light`**: `#DDDDDD` (A light gray for borders and dividers)
+
+#### Status Palette
+*   **`status-success`**: `#28A745` (A standard success green)
+*   **`status-error`**: `#DC3545` (A standard error red)
 
 ### 2. Typography
 
-The typography aims for a handwritten feel while prioritizing legibility and structure.
+The typography is designed to balance the bold, "stamped" aesthetic for titles with high readability for all other text.
 
 #### Typefaces
-*   **Header Typeface:** **Permanent Marker**
+*   **Heading Typeface:** **League Spartan**
     *   **Source:** Google Fonts
-    *   **Why:** Perfectly captures the look of a bold, chisel-tip marker used for titles. It's expressive, strong, and highly stylized. Used only for H1/H2 level headers.
-*   **UI & Body Typeface:** **Kalam**
+    *   **Why:** A bold, geometric sans-serif with a strong, clean presence that feels modern yet can evoke a "stamped" look when used in uppercase at heavy weights.
+*   **Body Typeface:** **Inter**
     *   **Source:** Google Fonts
-    *   **Why:** An excellent, highly readable handwritten font that isn't a cursive script. It feels natural and personal, making it perfect for UI labels, buttons, and body text. Its clean, upright style ensures it doesn't become fatiguing to read.
+    *   **Why:** An exceptionally readable sans-serif font designed specifically for computer screens. It offers a wide range of weights for creating a clear visual hierarchy.
 
-#### Typographic Scale (Website)
-*   **H1 (Page Title):** `Permanent Marker`, `48px`, Color: `ink-main`
-*   **H2 (Section Header):** `Permanent Marker`, `32px`, Color: `ink-main` (This is the text that gets "highlighted")
-*   **Body Text & UI:** `Kalam`, Regular (400), `18px`, Color: `ink-main`
+#### Typographic Scale
+*   **H1 (Page Title):** `League Spartan`, Uppercase, Bold (700), `48px`
+*   **H2 (Section Header):** `League Spartan`, Uppercase, Bold (700), `32px`
+*   **H3 (Component Header):** `Inter`, Semibold (600), `24px`
+*   **Body Text:** `Inter`, Regular (400), `16px`
+*   **Labels / Small Text:** `Inter`, Regular (400), `14px`
 
-### 3. Graphics & Decoration
+### 3. Animations & Transitions
 
-*   **Doodles:** The margins of the page should feature small, simple, hand-drawn doodles.
-    *   **Style:** Single-line, drawn with the `ink-main` color.
-    *   **Subject Matter:** A mix of abstract study aids (arrows, circles, asterisks) and simple, veterinary-themed sketches (paw prints, bones, EKG lines, simplified stethoscopes).
-    *   **Implementation:** These should be individual SVG files placed strategically on the grid, outside the main content columns.
+Animations should be subtle and quick to keep the interface feeling professional and responsive.
 
-### 4. Output Styling (PDF & Google Slides)
+*   **Standard Transition:** Apply a standard transition to all interactive elements to smooth out state changes.
+    *   **CSS:** `transition: all 0.2s ease-in-out;`
+*   **Component Fade-In:** When new components appear (like the outline view), they should fade in gently.
+    *   **CSS:** Use an animation that transitions `opacity` from `0` to `1` and `transform` from `translateY(10px)` to `translateY(0px)` over `0.3s`.
 
-This styling remains a critical point of difference, ensuring a professional, academic output.
+### 4. Output Styling
 
-*   **Guiding Principle:** Minimalist, clean, and optimized for printing and reading.
-*   **Background:** Pure White (`#FFFFFF`).
-*   **Text:** A standard near-black (`#1A202C`, the same "ink" color for consistency).
-*   **Typography:**
-    *   To maximize professionalism, the font for exported documents should be a clean, classic serif. **Merriweather** (from Google Fonts) is an excellent choice.
-*   **Branding Accents:**
-    *   The `ink-main` color can be used for headings.
-    *   A single highlighter color (e.g., a muted yellow) can be used very sparingly for block quotes or key terms if desired, but this is optional. The primary focus is on a clean, black-and-white feel.
+*   **Exported PDF:**
+    *   **Theme:** Purely minimalistic. White background, `text-primary` for all copy.
+    *   **Accents:** Use the `theme-cyan` or `theme-pink` for heading underlines or bullet points to add a subtle touch of branding without sacrificing professionalism.
+    *   **Typography:** Use the `Inter` typeface for everything to maximize readability.
+*   **Exported Google Slides:**
+    *   **Master Slide:** Can feature a small, watermarked anatomical/skeletal graphic in one corner using the `theme-cyan` color at a low opacity.
+    *   **Title Slides:** Use `League Spartan` for the main title.
+    *   **Content Slides:** Use `Inter` for all body content. The primary accent color (`theme-pink`) can be used for text highlights or slide dividers.

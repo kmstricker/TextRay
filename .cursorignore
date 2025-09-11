@@ -2,3 +2,5 @@
 !packages/web/.env.example
 !packages/worker/.env.example
 !packages/web/.env.local
+!packages/web/.env.local.template
+!packages/worker/.env.local

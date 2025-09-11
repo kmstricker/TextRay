@@ -1,43 +1,45 @@
 
 
-## UI Rules for TextRay (Notebook Edition)
+## UI Rules for TextRay
 
-This document defines the visual and interaction guidelines for building UI components that evoke the feeling of a well-organized, hand-annotated study notebook.
+This document defines the visual and interaction guidelines for building user interface components. It ensures consistency, usability, and accessibility across the application.
 
 ### 1. Design Principles
 
-*   **Analog First:** The interface should feel tangible and familiar. Every element, from the paper background to the typography, should reinforce the notebook metaphor.
-*   **Structured Creativity:** The application uses a clear grid layout to ensure structure and usability, but the visual elements within it feel hand-drawn, highlighted, and personalized.
-*   **Functional Decoration:** The "doodles" and "highlights" are not just for show. Highlights draw attention to key headers and sections, while doodles in the margins add personality without cluttering the main content area.
+*   **Clarity First:** The primary goal of the UI is to be intuitive and readable. Functional elements must always be clear and unambiguous. Aesthetic choices should never compromise usability.
+*   **Contained Artistry:** The application's unique visual identity (the overprint effect) is intentionally contained within a non-interactive "frame." The central content area is a sanctuary of clarity and function.
+*   **Intentional Interaction:** Every interactive element must clearly afford interaction. Users should instantly know what is clickable. Hover and focus states are non-negotiable and must provide immediate visual feedback.
 
 ### 2. Layout Guidelines
 
-*   **Notebook Background:** The application background is fixed and non-interactive. It will emulate lined notebook paper.
-*   **Grid System:** All content will be organized on a standard two-dimensional grid (e.g., a 12-column CSS Grid). This provides a clean, predictable structure for placing components like the file uploader and the outline view.
-*   **Content Containers:** There are no traditional "cards" with different background colors. Content is placed directly onto the "paper." Sections are defined by:
-    *   Large, highlighted headers.
-    *   Clear spacing and alignment on the grid.
-    *   Subtle drop shadows on interactive elements like buttons to make them feel like they're sitting on top of the page.
+*   **Main Layout:** The application will use a single-column layout with a centrally-aligned content pane.
+    *   **Max Width:** The content pane will have a `max-width` of `1280px` to ensure comfortable line lengths on large monitors.
+    *   **Padding:** The content pane will have generous internal padding (e.g., `32px` or `64px`) to create ample white space.
+*   **The Decorative Frame:** The overprint illustrations will be applied as a background to the main `<body>` tag. They will be positioned to be visible in the margins on the left and right of the central content pane on larger screens. On smaller screens, they may be minimally visible or hidden entirely to prioritize content.
 
 ### 3. Interaction Guidelines
 
 *   **Buttons:**
-    *   **Style:** Appear as if drawn with a pen—a simple rectangle with a thin "ink" border and handwritten-style text.
-    *   **Hover State:** The "ink" border and text should become slightly thicker and darker, as if pressing down with a pen. A subtle lift effect (`transform`) is also appropriate.
+    *   **Default State:** Solid background color from the accent palette. Text is always a high-contrast neutral color (e.g., off-white).
+    *   **Hover State:** The button should slightly lift (`transform: translateY(-2px);`) and/or brighten. A subtle box-shadow can be added.
+    *   **Active State:** The button should depress (`transform: translateY(0px);`).
+    *   **Disabled State:** The button should have reduced opacity (`opacity: 0.5;`) and the cursor should be `not-allowed`.
 *   **File Upload Area:**
-    *   **Style:** A large area defined by a dashed "ink" border, with instructional text in the handwritten font.
-    *   **Hover State (`drag-over`):** The dashed border becomes solid, and a soft, low-opacity highlighter color (e.g., yellow) floods the background of the area.
+    *   **Default State:** A large area with a dashed border and clear instructional text ("Drag & Drop PDF or Click to Browse").
+    *   **Hover State (`drag-over`):** The border should become solid and the background color should change to a soft accent color to indicate it's an active drop zone.
 *   **Progress Bars:**
-    *   **Metaphor:** A highlighter being drawn across the page.
-    *   **Implementation:** The progress bar track is a simple, empty "ink" outline. The fill is an animated highlighter swatch that looks like it's being drawn from left to right. This can be achieved with a pseudo-element (`::after`) that has a highlighter-style background and animates its `width` from 0% to 100%. A slight texture on the highlighter can enhance the effect.
+    *   Should be clear and easy to read.
+    *   The track should be a light neutral color.
+    *   The fill should use a primary accent color from the palette.
 *   **Collapsible Outline:**
-    *   Section headers (Organ System, Disease) will use the "highlighted" style.
-    *   List items will be clearly indented.
-    *   Icons for expanding/collapsing will be simple, hand-drawn-style plus/minus signs or arrows.
+    *   Use clear chevron icons (`>` for collapsed, `v` for expanded) to indicate state.
+    *   Nested items should have clear visual indentation.
 
 ### 4. Accessibility (WCAG 2.1 AA)
 
-*   **High Contrast:** The "ink" colored text on the off-white paper background provides excellent, highly readable contrast.
-*   **Highlighter Use:** Highlighters are used *behind* dark text, not as a background for light text. The text itself must always have sufficient contrast with the paper background.
-*   **Focus States:** All interactive elements must have a clear focus state. A slightly thicker, darker "ink" outline around the element is the preferred method, fitting the theme perfectly.
+*   **Color Contrast:** All functional text (buttons, labels, body copy) must have a contrast ratio of at least **4.5:1** against its background. This rule applies exclusively to the central content pane. Use a contrast checker tool during development.
+*   **Focus States:** All interactive elements (buttons, links, form inputs) **must** have a clearly visible focus outline. A simple, clean ring in the secondary accent color is preferred. Do not use `outline: none;` without providing a highly visible alternative.
+*   **Image Alt Text:**
+    *   The decorative images in the frame are purely aesthetic and should have empty alt tags (`alt=""`) to be ignored by screen readers.
+    *   Any functional images (e.g., textbook images displayed within the outline) must have descriptive alt text.
 

@@ -152,3 +152,5 @@ MicrosoftEdgeBackups/
 PycharmProjects/
 IntelGraphicsProfiles/
 *.jtx
+
+gcp-service-account.json

@@ -166,7 +166,7 @@ export function FileUploader() {
   }, []);
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div style={{ width: '100%', maxWidth: '600px', margin: '0 auto' }}>
       <AnimatePresence mode="wait">
         {!state.file ? (
           // File Upload Zone
@@ -175,39 +175,55 @@ export function FileUploader() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className={`
-              relative border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-200
-              ${state.isDragOver 
-                ? "border-blue-400 bg-blue-50" 
-                : "border-slate-300 bg-white hover:border-blue-300 hover:bg-blue-50/50"
-              }
-            `}
+            className={`upload-area ${state.isDragOver ? 'drag-over' : ''}`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
+            style={{ position: 'relative' }}
           >
             <input
               type="file"
               accept=".pdf"
               onChange={handleFileInputChange}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                opacity: 0,
+                cursor: 'pointer'
+              }}
             />
             
-            <div className="space-y-4">
-              <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-                <svg className="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+              <div 
+                className="rounded-full shadow-sm"
+                style={{
+                  width: '64px',
+                  height: '64px',
+                  backgroundColor: 'rgba(0, 169, 165, 0.1)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                <svg 
+                  style={{ width: '32px', height: '32px' }}
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  stroke="var(--theme-cyan)"
+                  strokeWidth={2}
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
               </div>
               
               <div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                  Upload Your Textbook
-                </h3>
-                <p className="text-slate-600 mb-4">
+                <h3 className="mb-3">Upload Your Textbook</h3>
+                <p className="mb-4">
                   Drag and drop your PDF file here, or click to browse
                 </p>
-                <p className="text-sm text-slate-500">
+                <p className="text-small text-secondary">
                   Supports PDF files up to 700MB
                 </p>
               </div>
@@ -220,43 +236,76 @@ export function FileUploader() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="bg-white rounded-2xl border border-slate-200 p-8"
+            className="rounded-lg shadow p-8"
+            style={{ backgroundColor: 'white' }}
           >
-            <div className="space-y-6">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {/* File Info */}
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div 
+                  className="rounded-lg shadow-sm"
+                  style={{
+                    width: '48px',
+                    height: '48px',
+                    backgroundColor: 'rgba(217, 3, 104, 0.1)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <svg 
+                    style={{ width: '24px', height: '24px' }}
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="var(--theme-pink)"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-slate-900">{state.file.name}</h3>
-                  <p className="text-sm text-slate-600">
+                <div style={{ flex: 1 }}>
+                  <h3 className="mb-1">{state.file.name}</h3>
+                  <p className="text-small text-secondary">
                     {(state.file.size / (1024 * 1024)).toFixed(1)} MB
                   </p>
                 </div>
                 <button
                   onClick={handleReset}
                   disabled={state.isUploading}
-                  className="p-2 text-slate-400 hover:text-slate-600 disabled:opacity-50"
+                  style={{
+                    padding: '8px',
+                    background: 'none',
+                    border: 'none',
+                    cursor: state.isUploading ? 'not-allowed' : 'pointer',
+                    opacity: state.isUploading ? 0.5 : 1,
+                    color: 'var(--text-secondary)',
+                    transition: 'var(--transition-standard)'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!state.isUploading) {
+                      e.currentTarget.style.color = 'var(--text-primary)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = 'var(--text-secondary)';
+                  }}
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <svg style={{ width: '20px', height: '20px' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
 
               {/* Progress Bar */}
               {state.isUploading && (
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-600">Uploading...</span>
-                    <span className="text-slate-900 font-medium">{state.uploadProgress}%</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <span className="text-small text-secondary">Uploading...</span>
+                    <span className="text-small" style={{ fontWeight: 600 }}>{state.uploadProgress}%</span>
                   </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
+                  <div className="progress-bar">
                     <div 
-                      className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                      className="progress-fill"
                       style={{ width: `${state.uploadProgress}%` }}
                     />
                   </div>
@@ -265,27 +314,23 @@ export function FileUploader() {
 
               {/* Error Message */}
               {state.error && (
-                <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                    </svg>
-                    <span className="text-red-700 text-sm">{state.error}</span>
-                  </div>
+                <div className="status-badge error p-4 rounded-lg">
+                  <svg style={{ width: '20px', height: '20px' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                  </svg>
+                  <span>{state.error}</span>
                 </div>
               )}
 
               {/* Success Message */}
               {state.jobId && (
-                <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span className="text-green-700 text-sm">
-                      Upload successful! Job ID: <code className="font-mono">{state.jobId}</code>
-                    </span>
-                  </div>
+                <div className="status-badge success p-4 rounded-lg">
+                  <svg style={{ width: '20px', height: '20px' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>
+                    Upload successful! Job ID: <code style={{ fontFamily: 'monospace', fontSize: '0.9em' }}>{state.jobId}</code>
+                  </span>
                 </div>
               )}
 
@@ -294,7 +339,8 @@ export function FileUploader() {
                 <button
                   onClick={handleProcessText}
                   disabled={state.isUploading || requestUploadUrl.isPending || startProcessingJob.isPending}
-                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+                  className="btn btn-primary"
+                  style={{ width: '100%', padding: '16px 24px' }}
                 >
                   {state.isUploading ? "Uploading..." : "Process Text"}
                 </button>
