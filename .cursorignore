@@ -5,3 +5,4 @@
 !packages/web/.env.local.template
 !packages/worker/.env.local
 docs/notes
+!packages/worker/.env

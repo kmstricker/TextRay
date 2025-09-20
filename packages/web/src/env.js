@@ -1,3 +1,9 @@
+/**
+ * @file env.js
+ * @description Environment variable validation and configuration for TextRay.
+ * Uses @t3-oss/env-nextjs for type-safe environment variable handling with Zod validation.
+ */
+
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 

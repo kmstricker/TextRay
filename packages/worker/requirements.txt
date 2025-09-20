@@ -1,7 +1,13 @@
 # TextRay Worker Dependencies
 # Core processing and task queue
 celery[redis]==5.3.4
-redis==5.0.1
+redis>=4.5.2,<5.0.0
+
+fastapi
+uvicorn
+google-generativeai
+pinecone-client
+# marker-pdf is installed separately, so it won't be here
 
 # Database connectivity
 psycopg2-binary==2.9.9

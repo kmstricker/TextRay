@@ -18,6 +18,7 @@ from ..core.celery import celery_app
 from ..core.settings import settings
 from ..services.gcs_client import GCSClient
 from ..services.database import DatabaseClient
+from ..utils.pdf_converter import convert_pdf_to_markdown, validate_pdf_file
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -73,6 +74,11 @@ def process_textbook(self, job_id: str, filename: str) -> Dict[str, Any]:
         if not gcs_client.download_file(filename, pdf_path):
             raise Exception(f"Failed to download {filename} from GCS")
         
+        # Validate downloaded PDF
+        validation_error = validate_pdf_file(pdf_path)
+        if validation_error:
+            raise Exception(f"PDF validation failed: {validation_error}")
+        
         # Update status
         db_client.update_job_status(
             job_id=job_id,
@@ -80,7 +86,7 @@ def process_textbook(self, job_id: str, filename: str) -> Dict[str, Any]:
             status_message="Converting PDF to Markdown using marker-pdf"
         )
         
-        # Step 2: Convert PDF to Markdown using marker-pdf
+        # Step 2: Convert PDF to Markdown using shared utility
         logger.info("Starting PDF to Markdown conversion...")
         success = convert_pdf_to_markdown(pdf_path, markdown_path)
         
@@ -149,66 +155,6 @@ def process_textbook(self, job_id: str, filename: str) -> Dict[str, Any]:
             db_client.close()
 
 
-def convert_pdf_to_markdown(pdf_path: str, markdown_path: str) -> bool:
-    """Convert PDF to Markdown using marker-pdf.
-    
-    Args:
-        pdf_path (str): Path to input PDF file
-        markdown_path (str): Path for output Markdown file
-        
-    Returns:
-        bool: True if conversion successful, False otherwise
-    """
-    try:
-        # Check if input PDF exists
-        if not os.path.exists(pdf_path):
-            logger.error(f"Input PDF not found: {pdf_path}")
-            return False
-        
-        # Run marker-pdf command
-        cmd = [
-            "marker-pdf",
-            pdf_path,
-            "--output", markdown_path,
-            "--batch-multiplier", "2",  # Optimize for GPU usage
-            "--max-pages", "1000"  # Reasonable limit for textbooks
-        ]
-        
-        logger.info(f"Running command: {' '.join(cmd)}")
-        
-        # Execute the command with timeout
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=1800,  # 30 minute timeout
-            check=False
-        )
-        
-        if result.returncode == 0:
-            # Check if output file was created
-            if os.path.exists(markdown_path):
-                file_size = os.path.getsize(markdown_path)
-                logger.info(f"Conversion successful. Output size: {file_size} bytes")
-                return True
-            else:
-                logger.error("Conversion completed but output file not found")
-                return False
-        else:
-            logger.error(f"marker-pdf failed with return code {result.returncode}")
-            logger.error(f"STDOUT: {result.stdout}")
-            logger.error(f"STDERR: {result.stderr}")
-            return False
-            
-    except subprocess.TimeoutExpired:
-        logger.error("PDF conversion timed out after 30 minutes")
-        return False
-    except FileNotFoundError:
-        logger.error("marker-pdf command not found. Is it installed?")
-        return False
-    except Exception as e:
-        logger.error(f"Unexpected error during PDF conversion: {e}")
-        return False
 
 
 @celery_app.task(name="textray_worker.health_check")

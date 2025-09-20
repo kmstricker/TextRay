@@ -1,3 +1,9 @@
+/**
+ * @file root.ts
+ * @description Main tRPC router configuration for TextRay API.
+ * Combines all sub-routers and exports the unified API interface.
+ */
+
 import { postRouter } from "~/server/api/routers/post";
 import { uploadRouter } from "~/server/api/routers/upload";
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";

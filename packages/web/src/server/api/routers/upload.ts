@@ -8,8 +8,9 @@ import { z } from "zod";
 import { Storage } from "@google-cloud/storage";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
 import { jobs } from "~/server/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { env } from "~/env";
+import celery from "~/server/celery";
 
 // Initialize Google Cloud Storage client
 const storage = new Storage({
@@ -96,15 +97,17 @@ export const uploadRouter = createTRPCRouter({
           throw new Error("Failed to create job record");
         }
 
-        // TODO: Integrate with Celery via Redis to trigger actual processing
-        // For now, we'll simulate task creation
-        console.log(`Created job ${job.id} for file ${input.gcsFilename}`);
-        
-        // In production, this would trigger the Celery task:
-        // await triggerCeleryTask('textray_worker.process_textbook', {
-        //   job_id: job.id,
-        //   filename: input.gcsFilename
-        // });
+        // Step 3: Trigger the Celery task in the Python worker.
+        // This is an asynchronous call. It sends a message to the Redis
+        // queue, which the Python/Celery worker is listening to.
+        // The first argument is the EXACT name of the task in Python.
+        // The second argument is an array of positional arguments for the task.
+        await celery.sendTask("src.textray_worker.tasks.pipeline.process_textbook", [
+          job.id,
+          input.gcsFilename,
+        ]);
+
+        console.log(`Successfully queued job ${job.id} for file ${input.gcsFilename}`);
 
         return {
           jobId: job.id,
@@ -154,6 +157,27 @@ export const uploadRouter = createTRPCRouter({
       } catch (error) {
         console.error("Failed to get job status:", error);
         throw new Error("Failed to retrieve job status");
+      }
+    }),
+
+  /**
+   * Gets recent jobs for monitoring dashboard.
+   * 
+   * @returns Array of recent job records
+   */
+  getRecentJobs: publicProcedure
+    .query(async ({ ctx }) => {
+      try {
+        const recentJobs = await ctx.db
+          .select()
+          .from(jobs)
+          .orderBy(desc(jobs.createdAt))
+          .limit(10);
+
+        return recentJobs;
+      } catch (error) {
+        console.error("Failed to get recent jobs:", error);
+        throw new Error("Failed to retrieve recent jobs");
       }
     }),
 });

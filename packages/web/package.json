@@ -27,6 +27,7 @@
     "@trpc/react-query": "^11.0.0",
     "@trpc/server": "^11.0.0",
     "axios": "^1.11.0",
+    "celery-node": "^0.5.9",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.41.0",
     "framer-motion": "^12.23.12",

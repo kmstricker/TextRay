@@ -154,3 +154,13 @@ IntelGraphicsProfiles/
 *.jtx
 
 gcp-service-account.json
+
+# Large files and test documents
+*.pdf
+*.PDF
+
+# Temporary files
+nul
+
+# Build artifacts
+*.tsbuildinfo

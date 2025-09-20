@@ -1,7 +1,7 @@
 # TextRay Worker Dockerfile
 # Optimized for Google Compute Engine with GPU support for marker-pdf
 
-FROM nvidia/cuda:12.1-devel-ubuntu22.04
+FROM nvidia/cuda:12.1.0-devel-ubuntu22.04
 
 # Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive
@@ -30,7 +30,8 @@ RUN apt-get update && apt-get install -y \
 
 # Create app directory
 WORKDIR /app
-
+COPY gcp-service-account.json /app/gcp-service-account.json
+ENV GOOGLE_APPLICATION_CREDENTIALS="/app/gcp-service-account.json"
 # Copy requirements first for better caching
 COPY requirements.txt .
 
@@ -55,4 +56,4 @@ HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD python3 -c "from src.textray_worker.core.celery import celery_app; print('Worker healthy')"
 
 # Default command
-CMD ["python3", "main.py"]
+CMD ["celery", "-A", "src.textray_worker.core.celery.celery_app", "worker", "--loglevel=info"]
